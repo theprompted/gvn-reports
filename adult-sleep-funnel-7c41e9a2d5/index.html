@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Adult Sleep Funnel</title><style>/* PromptedOS design system (matches the GVN pages on gvn-reports): light page, 2px black borders, offset shadows, monospace headers, teal accent. Single light look by design. */
+:root{
+  --bg-page:#F8F8F7; --bg-white:#ffffff; --bg-yellow:#FFFDE7; --bg-blue:#EBF9FF; --bg-green:#E8F5E9;
+  --accent-teal:#53DBC9; --text-black:#000000; --text-dark:#1a1a1a; --text-gray:#4a4a4a; --text-muted:#6b6b6b;
+  --shadow-lg:-0.31rem 0.31rem 0 0 #383838; --shadow-sm:-0.19rem 0.19rem 0 0 #383838; --border:2px solid #000;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--text-dark);background:var(--bg-page)}
+.container{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 3rem}
+h1,h2,h3{font-family:var(--mono);font-weight:700;color:var(--text-black)}
+h1{font-size:1.9rem;line-height:1.2;text-wrap:balance}
+h2{font-size:1.2rem}
+.header-card{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.5rem;margin-bottom:1.5rem}
+.header-card p{color:var(--text-gray);margin-top:.75rem;max-width:68ch}
+.tag{display:inline-block;background:var(--accent-teal);border:var(--border);padding:.25rem .75rem;font-family:var(--mono);font-size:.7rem;font-weight:700;margin-bottom:.75rem}
+.box{border:var(--border);box-shadow:var(--shadow-sm);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.box.yellow{background:var(--bg-yellow)} .box.blue{background:var(--bg-blue)} .box.white{background:var(--bg-white)}
+.box h2{font-size:1rem;margin-bottom:.4rem}
+.box p{margin-top:.5rem;max-width:72ch}
+.section-header{background:#000;color:var(--accent-teal);padding:.6rem 1rem;margin:2.25rem 0 1rem;font-family:var(--mono);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;box-shadow:var(--shadow-sm)}
+.sub{color:var(--text-gray);margin:-.25rem 0 1rem;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.vcard{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-bottom:var(--border)}
+.vbody{padding:.7rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+.brand{font-family:var(--mono);font-weight:700;font-size:.9rem}
+.vmeta{font-family:var(--mono);font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.why{font-size:.85rem;color:var(--text-gray)}
+.steps{padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:.75rem}
+.app{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);padding:.9rem 1rem}
+.app b{font-family:var(--mono)}
+.app .pill{display:inline-block;background:var(--accent-teal);border:1.5px solid #000;font-family:var(--mono);font-size:.62rem;font-weight:700;padding:.1rem .45rem;margin-left:.35rem;vertical-align:2px}
+.app p{font-size:.9rem;color:var(--text-gray);margin-top:.3rem}
+.small{font-size:.85rem;color:var(--text-muted);margin-top:.6rem}
+.btn{font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--accent-teal);color:#000;border:var(--border);box-shadow:var(--shadow-sm);padding:.55rem 1rem;cursor:pointer}
+.btn:active{transform:translate(-2px,2px);box-shadow:-.1rem .1rem 0 0 #383838}
+.btn.sm{font-size:.72rem;padding:.3rem .65rem}
+.toast{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#2a9d8f}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.jump a{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#000;text-decoration:none;background:var(--bg-white);border:var(--border);padding:.25rem .6rem}
+.shot{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start;background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.25rem;margin-bottom:1.75rem}
+.phone{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));width:100%;max-width:260px;aspect-ratio:9/16;border:var(--border);box-shadow:var(--shadow-sm);overflow:hidden;background:#111}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.script{min-width:0}
+.num{font-family:var(--mono);font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.head{font-family:var(--mono);font-weight:700;font-size:1.1rem;line-height:1.35;margin:.25rem 0 .6rem;color:#000}
+.meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:.5rem;font-size:.85rem;color:var(--text-muted)}
+.beat h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-gray);margin:1.1rem 0 .35rem;padding-top:.6rem;border-top:1px dashed #bbb}
+.beat p{font-size:1.05rem;line-height:1.65;margin-bottom:.7rem;max-width:64ch}
+#out{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--accent-teal);outline-offset:2px}
+@media (max-width:700px){
+  h1{font-size:1.5rem}
+  .shot{grid-template-columns:1fr}
+  .phone{position:static;max-width:220px;margin:0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+}
+
+.adgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.adc{margin:0;background:#fff;border:var(--border);box-shadow:var(--shadow-sm)} .adc img{display:block;width:100%;border-bottom:var(--border)}
+.adc figcaption{font-family:var(--mono);font-size:.72rem;padding:.3rem .55rem;color:var(--text-muted)}
+.hl{font-weight:700} .pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.pages a{display:block;background:#fff;border:var(--border);box-shadow:var(--shadow-sm);padding:1rem;color:#000;text-decoration:none}
+.pages a b{font-family:var(--mono);display:block} .pages a span{color:var(--text-gray);font-size:.9rem}
+a.btn{display:inline-block;text-decoration:none} .steps li{margin-bottom:.35rem} .done{color:var(--text-gray);font-size:.92rem}</style></head>
+<body><div class="container">
+<div class="header-card"><span class="tag">GREEN VALLEY NUTRITION</span>
+<h1 style="margin-top:.75rem">Adult Sleep Funnel</h1>
+<p>The adult version of the Sleepy Night funnel you asked for. It follows the autism sleep funnel that's running now, beat for beat and at the same length. The difference is who's telling it: an adult who's been through sleep meds and melatonin, instead of a parent.</p>
+<p>The story comes from a real review on your site. Tiffany S. had a sleep disorder for 20 years, was down to 3 hours a night on 3 sleep medications, and slept 8 hours the first night she tried it.</p></div>
+
+<div class="section-header">Read the funnel</div>
+<div class="pages"><a href="page-1/"><b>Page 1 →</b><span>The story and the hook. No product, CBD or CBN on this page, same as the autism page 1.</span></a>
+<a href="page-2/"><b>Page 2 →</b><span>Tiffany's full story, the turn to the gummies, and the BOGO offer.</span></a></div>
+
+<div class="section-header">The 14 ads</div>
+<p class="sub">Each one is modeled on one of your autism sleep ads that sold, and carries the page-1 headline. No jar, and no CBD, CBN or hemp, since that's what Meta has been disapproving.</p>
+<div class="adgrid"><figure class="adc"><img src="ads/ad01-camera.jpg" alt="" loading="lazy"><figcaption>Ad 1</figcaption></figure><figure class="adc"><img src="ads/ad02-clock.jpg" alt="" loading="lazy"><figcaption>Ad 2</figcaption></figure><figure class="adc"><img src="ads/ad03-smiling.jpg" alt="" loading="lazy"><figcaption>Ad 3</figcaption></figure><figure class="adc"><img src="ads/ad04-snowglobe.jpg" alt="" loading="lazy"><figcaption>Ad 4</figcaption></figure><figure class="adc"><img src="ads/ad05-airplane.jpg" alt="" loading="lazy"><figcaption>Ad 5</figcaption></figure><figure class="adc"><img src="ads/ad06-hamster.jpg" alt="" loading="lazy"><figcaption>Ad 6</figcaption></figure><figure class="adc"><img src="ads/ad07-split.jpg" alt="" loading="lazy"><figcaption>Ad 7</figcaption></figure><figure class="adc"><img src="ads/ad08-plaintext.jpg" alt="" loading="lazy"><figcaption>Ad 8</figcaption></figure><figure class="adc"><img src="ads/ad09-computer.jpg" alt="" loading="lazy"><figcaption>Ad 9</figcaption></figure><figure class="adc"><img src="ads/ad10-clocks.jpg" alt="" loading="lazy"><figcaption>Ad 10</figcaption></figure><figure class="adc"><img src="ads/ad11-nightvision.jpg" alt="" loading="lazy"><figcaption>Ad 11</figcaption></figure><figure class="adc"><img src="ads/ad12-sofa.jpg" alt="" loading="lazy"><figcaption>Ad 12</figcaption></figure><figure class="adc"><img src="ads/ad13-couple.jpg" alt="" loading="lazy"><figcaption>Ad 13</figcaption></figure><figure class="adc"><img src="ads/ad14-morning.jpg" alt="" loading="lazy"><figcaption>Ad 14</figcaption></figure></div>
+
+<div class="section-header">The 3 ad copies</div>
+<p class="sub">Each is modeled line by line on the text of one of your autism sleep ads.</p>
+<div class="box white"><h2>Copy 1</h2><p class="hl">Headline: What Doctors Miss About Sleep Medications</p><p>2:14 AM.<br><br>You&#x27;re awake again.<br><br>You&#x27;ve been told &quot;some people just need less sleep.&quot;<br><br>But your gut says something deeper is wrong.<br><br>You&#x27;ve tried everything:<br>— Sleeping pills (helped a little… at higher and higher doses)<br>— Melatonin (worked… until it didn&#x27;t)<br>— Over-the-counter sleep aids (knocked out, then foggy all morning)<br><br>What if the real issue isn&#x27;t that you need a stronger pill…<br><br>But that your body is stuck &quot;on&quot;?<br><br>20 years of sleepless nights and 3 sleep medications led one woman to a discovery most doctors never mention:<br><br>A missing piece inside your body&#x27;s own regulation system that, when supported, triggers a cascade:<br><br>Sleep → Clear mornings → Energy → Your days back<br><br>It&#x27;s not another prescription.<br>It&#x27;s not a higher dose.<br><br>And thousands of people who thought they had &quot;tried everything&quot; are trying it.<br><br>She went from 3-hour nights to 8 full hours, the very first night.<br><br>See exactly what changed (and why it&#x27;s gentler than you think).</p></div><div class="box white"><h2>Copy 2</h2><p class="hl">Headline: 20 Years. 3 Sleep Medications. Nothing Worked, Until This.</p><p>If you struggle with sleep (falling asleep, staying asleep, or waking at 2am wide awake), you are not alone.<br>And no, it&#x27;s not your age. It&#x27;s not stress you can just &quot;let go of.&quot; And another pill is not the fix.<br><br>💤 Here&#x27;s what most people don&#x27;t hear:<br>Your body&#x27;s Internal Regulation System may be stuck in overdrive.<br>That means it can&#x27;t naturally shift into sleep mode, no matter how tired you are.<br><br>📉 The result?<br>•  You crash at 11... but wake wired at 2<br>•  Sleep comes in short, broken stretches<br>•  You&#x27;re drained, foggy, and on your 3rd sleep aid this year<br><br>Tiffany was there. Three sleep medications at high doses barely helped, until a friend told her about a natural way to help her body settle without sedatives.<br><br>💡 In this 3-minute read, you&#x27;ll learn:<br>•  The hidden reason so many adults can&#x27;t stay asleep<br>•  The simple change that gave Tiffany 8 hours the first night<br>•  How to support better sleep without dependency or morning fog<br><br>Thousands of people are trying this, because better sleep helps everything else.</p></div><div class="box white"><h2>Copy 3</h2><p class="hl">Headline: The Night Everything Changed for Me</p><p>Twenty years of a sleep disorder. Then, suddenly, no more than three hours a night.<br>That was Tiffany. Her doctor had her on three different sleep medications, at super high doses.<br>Then a friend told her about something different.<br>The whole story is on the page.</p></div>
+
+<div class="section-header">Your path from here to live ads</div>
+<div class="box white"><ol class="steps">
+<li><b>Download the package.</b> <a class="btn sm" href="adult-sleep-funnel-ghl.zip" download>DOWNLOAD THE ZIP</a><br><span class="done">Done when: you've unzipped it and opened START-HERE.html.</span></li>
+<li><b>Build the 2 pages in GoHighLevel.</b> Paste each page, upload the 4 images, swap the image links (Part 1 of START-HERE).<br><span class="done">Done when: both pages are live and you've written down your page-1 URL.</span></li>
+<li><b>Check the buy button.</b> It's already pointed at your cart: 2 jars of Sleepy Night CBN Gummies with BOGOFAM applied, the same setup as your autism page 2.<br><span class="done">Done when: tapping it on your phone shows 2 jars at the BOGO price.</span></li>
+<li><b>Build the 2 ads.</b> One ad set, 2 flexible ads, 7 images each, all 3 copies and 3 headlines (Part 2 of START-HERE).<br><span class="done">Done when: both ads are built and approved in Ads Manager.</span></li>
+</ol></div>
+<p class="small">Built by The Prompted</p>
+</div></body></html>
