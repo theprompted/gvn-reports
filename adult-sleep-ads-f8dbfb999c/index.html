@@ -1,0 +1,884 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Adult Sleep: 20 More Ads</title><style>/* PromptedOS design system (matches the GVN pages on gvn-reports): light page, 2px black borders, offset shadows, monospace headers, teal accent. Single light look by design. */
+:root{
+  --bg-page:#F8F8F7; --bg-white:#ffffff; --bg-yellow:#FFFDE7; --bg-blue:#EBF9FF; --bg-green:#E8F5E9;
+  --accent-teal:#53DBC9; --text-black:#000000; --text-dark:#1a1a1a; --text-gray:#4a4a4a; --text-muted:#6b6b6b;
+  --shadow-lg:-0.31rem 0.31rem 0 0 #383838; --shadow-sm:-0.19rem 0.19rem 0 0 #383838; --border:2px solid #000;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--text-dark);background:var(--bg-page)}
+.container{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 3rem}
+h1,h2,h3{font-family:var(--mono);font-weight:700;color:var(--text-black)}
+h1{font-size:1.9rem;line-height:1.2;text-wrap:balance}
+h2{font-size:1.2rem}
+.header-card{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.5rem;margin-bottom:1.5rem}
+.header-card p{color:var(--text-gray);margin-top:.75rem;max-width:68ch}
+.tag{display:inline-block;background:var(--accent-teal);border:var(--border);padding:.25rem .75rem;font-family:var(--mono);font-size:.7rem;font-weight:700;margin-bottom:.75rem}
+.box{border:var(--border);box-shadow:var(--shadow-sm);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.box.yellow{background:var(--bg-yellow)} .box.blue{background:var(--bg-blue)} .box.white{background:var(--bg-white)}
+.box h2{font-size:1rem;margin-bottom:.4rem}
+.box p{margin-top:.5rem;max-width:72ch}
+.section-header{background:#000;color:var(--accent-teal);padding:.6rem 1rem;margin:2.25rem 0 1rem;font-family:var(--mono);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;box-shadow:var(--shadow-sm)}
+.sub{color:var(--text-gray);margin:-.25rem 0 1rem;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.vcard{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-bottom:var(--border)}
+.vbody{padding:.7rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+.brand{font-family:var(--mono);font-weight:700;font-size:.9rem}
+.vmeta{font-family:var(--mono);font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.why{font-size:.85rem;color:var(--text-gray)}
+.steps{padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:.75rem}
+.app{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);padding:.9rem 1rem}
+.app b{font-family:var(--mono)}
+.app .pill{display:inline-block;background:var(--accent-teal);border:1.5px solid #000;font-family:var(--mono);font-size:.62rem;font-weight:700;padding:.1rem .45rem;margin-left:.35rem;vertical-align:2px}
+.app p{font-size:.9rem;color:var(--text-gray);margin-top:.3rem}
+.small{font-size:.85rem;color:var(--text-muted);margin-top:.6rem}
+.btn{font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--accent-teal);color:#000;border:var(--border);box-shadow:var(--shadow-sm);padding:.55rem 1rem;cursor:pointer}
+.btn:active{transform:translate(-2px,2px);box-shadow:-.1rem .1rem 0 0 #383838}
+.btn.sm{font-size:.72rem;padding:.3rem .65rem}
+.toast{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#2a9d8f}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.jump a{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#000;text-decoration:none;background:var(--bg-white);border:var(--border);padding:.25rem .6rem}
+.shot{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start;background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.25rem;margin-bottom:1.75rem}
+.phone{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));width:100%;max-width:260px;aspect-ratio:9/16;border:var(--border);box-shadow:var(--shadow-sm);overflow:hidden;background:#111}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.script{min-width:0}
+.num{font-family:var(--mono);font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.head{font-family:var(--mono);font-weight:700;font-size:1.1rem;line-height:1.35;margin:.25rem 0 .6rem;color:#000}
+.meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:.5rem;font-size:.85rem;color:var(--text-muted)}
+.beat h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-gray);margin:1.1rem 0 .35rem;padding-top:.6rem;border-top:1px dashed #bbb}
+.beat p{font-size:1.05rem;line-height:1.65;margin-bottom:.7rem;max-width:64ch}
+#out{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--accent-teal);outline-offset:2px}
+@media (max-width:700px){
+  h1{font-size:1.5rem}
+  .shot{grid-template-columns:1fr}
+  .phone{position:static;max-width:220px;margin:0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+}
+
+a.btn{display:inline-block;text-decoration:none} .steps li{margin-bottom:.35rem} .done{color:var(--text-gray);font-size:.92rem}
+
+.feed{display:grid;gap:26px;max-width:1000px;margin:0 auto}
+.feed-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:900px){.feed-row{grid-template-columns:500px 1fr}}
+.fb-post{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.4;color:#050505;border:1px solid #dadde1;border-radius:8px;overflow:hidden;max-width:500px;width:100%;position:relative}
+.fb-header{display:flex;align-items:center;padding:12px 12px 8px}
+.fb-avatar{width:40px;height:40px;border-radius:50%;border:1px solid #dadde1;flex-shrink:0;background:#fff;object-fit:cover}
+.fb-meta{margin-left:8px;flex:1}
+.fb-page-name{font-size:15px;font-weight:600;line-height:1.2}
+.sponsored{font-size:13px;color:#65676b}
+.fb-more{color:#65676b;padding:0 4px;font-size:18px;letter-spacing:1px}
+.fb-body{padding:0 12px 10px;font-size:15px;white-space:pre-line;word-wrap:break-word}
+.fb-body .full{display:none} .fb-body.open .full{display:inline} .fb-body.open .prev{display:none}
+.fb-seemore{background:none;border:0;padding:0;font:600 15px -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#65676b;cursor:pointer}
+.fb-image{width:100%;display:block;background:#000;aspect-ratio:1/1;object-fit:cover}
+.fb-link-card{background:#f0f2f5;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fb-link-info{flex:1;min-width:0}
+.fb-link-domain{font-size:12px;color:#65676b;text-transform:uppercase;letter-spacing:.2px}
+.fb-link-headline{font-size:16px;font-weight:600;line-height:1.25;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fb-cta{background:#e4e6eb;color:#050505;border:none;padding:8px 12px;border-radius:6px;font-size:15px;font-weight:600;white-space:nowrap}
+.fb-actions{display:flex;border-top:1px solid #dadde1;margin:0 12px;padding:4px 0}
+.fb-action{flex:1;padding:6px;text-align:center;color:#65676b;font-size:15px;font-weight:600}
+.fb-id{position:absolute;top:10px;right:44px;background:#d62d20;color:#fff;font-weight:800;font-size:18px;padding:3px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.copyblk{background:#fff;border:1px solid #dadde1;border-radius:8px;padding:12px 14px;font:15px/1.5 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#1a1a1a}
+.copyblk h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#65676b;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copyblk .cbtn{font:600 13px -apple-system,Helvetica,Arial,sans-serif;background:#1877f2;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;text-transform:none;letter-spacing:0}
+.copyblk .hltxt{font-weight:700;margin-bottom:12px}
+.copyblk .pt{white-space:pre-line;max-height:240px;overflow-y:auto;border-top:1px solid #eee;padding-top:8px}
+.copyblk details summary{cursor:pointer;color:#1877f2;font-weight:600}
+</style></head>
+<body><div class="container">
+<div class="header-card"><span class="tag">GREEN VALLEY NUTRITION</span>
+<h1 style="margin-top:.75rem">Adult Sleep: 20 More Ads</h1>
+<p>20 new ads for the Adult Sleep funnel you launched last week, so you have more to test. Same story: Tiffany S., twenty years of a sleep disorder, down to three hours a night on three sleep medications, then 8 hours the very first night.</p>
+<p>They go into your existing Adult Sleep ad set and point at the same page 1 your current ads use. Your pages don't change.</p></div>
+
+<div class="section-header">The 20 ads</div>
+<p class="sub">Each one is modeled on a long-running sleep ad from another supplement brand: its picture, headline and story, rebuilt around Tiffany. The first line of every text tells a poor sleeper right away that it's about her. None of them show the jar or say CBD, CBN or hemp. Each ad is shown as it will look in the feed; tap "See more" to open the text. The copy buttons beside it copy the headline and text exactly as they go into Ads Manager.</p>
+<div class="feed"><div class="feed-row" id="ad-01"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Twenty years of bad sleep. Three sleep medications. Three hours a night.
+That&#x27;s the woman in this picture, before any of it… <button class="fb-seemore" type="button">See more</button></span><span class="full">Twenty years of bad sleep. Three sleep medications. Three hours a night.
+
+That&#x27;s the woman in this picture, before any of it started. I found this photo in a drawer last month and stared at it for a long time.
+
+She had no idea what was coming.
+
+The sleep went first. Then it got worse, almost overnight. No more than three hours a night, no matter what I did.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I kept thinking, twenty years, and nobody has an answer for this?
+
+Then a friend told me about something different. Something I&#x27;d never heard a single doctor mention.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you&#x27;re awake right now, brain won&#x27;t stop, nothing left in the tank, read what I found.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-01.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">The sleep answer I wish I&#x27;d had 20 years ago</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 01 (folder ads/ad-01)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-01">Copy headline</button></h4><div class="hltxt" id="h-ad-01">The sleep answer I wish I&#x27;d had 20 years ago</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-01">Copy text</button></h4><div class="pt" id="t-ad-01">Twenty years of bad sleep. Three sleep medications. Three hours a night.
+
+That&#x27;s the woman in this picture, before any of it started. I found this photo in a drawer last month and stared at it for a long time.
+
+She had no idea what was coming.
+
+The sleep went first. Then it got worse, almost overnight. No more than three hours a night, no matter what I did.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I kept thinking, twenty years, and nobody has an answer for this?
+
+Then a friend told me about something different. Something I&#x27;d never heard a single doctor mention.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you&#x27;re awake right now, brain won&#x27;t stop, nothing left in the tank, read what I found.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-02"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you wake up at 2 or 3 AM every night and nobody can tell you why, read this.
+I need to say this because there are women… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you wake up at 2 or 3 AM every night and nobody can tell you why, read this.
+
+I need to say this because there are women walking around right now running on three hours of sleep, and nobody is connecting the dots.
+
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse. Three hours a night. That&#x27;s all my body would give me.
+
+Waking at 2 AM. Heart pounding. Brain already running before my eyes were open.
+
+My doctor&#x27;s answer was another prescription. Then a higher dose. Three different sleep medications, all at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+What made me furious is how long I spent thinking that was my only option.
+
+Then my friend, the one in this picture, told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you&#x27;re lying awake at 3 AM wondering what happened to you, you&#x27;re not crazy.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-02.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What I found out about my 2 AM wake-ups made me furious</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 02 (folder ads/ad-02)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-02">Copy headline</button></h4><div class="hltxt" id="h-ad-02">What I found out about my 2 AM wake-ups made me furious</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-02">Copy text</button></h4><div class="pt" id="t-ad-02">If you wake up at 2 or 3 AM every night and nobody can tell you why, read this.
+
+I need to say this because there are women walking around right now running on three hours of sleep, and nobody is connecting the dots.
+
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse. Three hours a night. That&#x27;s all my body would give me.
+
+Waking at 2 AM. Heart pounding. Brain already running before my eyes were open.
+
+My doctor&#x27;s answer was another prescription. Then a higher dose. Three different sleep medications, all at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+What made me furious is how long I spent thinking that was my only option.
+
+Then my friend, the one in this picture, told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you&#x27;re lying awake at 3 AM wondering what happened to you, you&#x27;re not crazy.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-03"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;ve been on sleep medication for years and still wake up at 2 AM, read this.
+My sleep has been terrible for twenty… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;ve been on sleep medication for years and still wake up at 2 AM, read this.
+
+My sleep has been terrible for twenty years. Last year a friend sent me a text that stopped me in my tracks.
+
+Let me back up.
+
+It had gotten worse, almost overnight. No more than three hours a night. My doctor had me on three different sleep medications at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Doctors told me to give the new dose time. I&#x27;d been giving it time for twenty years.
+
+My friend knew all of it. So when she texted me, I almost didn&#x27;t read past the first line. I&#x27;ve heard &quot;you have to try this&quot; a hundred times.
+
+I&#x27;m so glad I did.
+
+I slept 8 hours the very first night. Not 3. Eight. And I&#x27;ve woken up feeling refreshed every morning since.
+
+By the end of the page you&#x27;ll understand why this was different from everything I&#x27;d tried.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-03.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">My friend texted me something I had to read 3 times</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 03 (folder ads/ad-03)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-03">Copy headline</button></h4><div class="hltxt" id="h-ad-03">My friend texted me something I had to read 3 times</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-03">Copy text</button></h4><div class="pt" id="t-ad-03">If you&#x27;ve been on sleep medication for years and still wake up at 2 AM, read this.
+
+My sleep has been terrible for twenty years. Last year a friend sent me a text that stopped me in my tracks.
+
+Let me back up.
+
+It had gotten worse, almost overnight. No more than three hours a night. My doctor had me on three different sleep medications at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Doctors told me to give the new dose time. I&#x27;d been giving it time for twenty years.
+
+My friend knew all of it. So when she texted me, I almost didn&#x27;t read past the first line. I&#x27;ve heard &quot;you have to try this&quot; a hundred times.
+
+I&#x27;m so glad I did.
+
+I slept 8 hours the very first night. Not 3. Eight. And I&#x27;ve woken up feeling refreshed every morning since.
+
+By the end of the page you&#x27;ll understand why this was different from everything I&#x27;d tried.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-04"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Twenty years of bad sleep. Three sleep medications. Three hours a night.
+Look at this bedroom. Blackout curtains. White… <button class="fb-seemore" type="button">See more</button></span><span class="full">Twenty years of bad sleep. Three sleep medications. Three hours a night.
+
+Look at this bedroom. Blackout curtains. White noise machine. A fan. Cool sheets. No TV.
+
+I built this room to sleep in. It didn&#x27;t work.
+
+Let me tell you about a normal day back then.
+
+Up at 6 after maybe three hours. Coffee just to see straight. A full day of work and people who needed me. By 8 PM I had nothing left. Not tired. Emptied.
+
+And then the part I hated.
+
+Bed. Eyes closed. Brain goes.
+
+The meeting tomorrow. The bills. The call I forgot to return. None of it going anywhere. Just noise on a loop in the dark.
+
+Phone comes out. At least scrolling gives me something to do. Eyes burning by 1. Wide awake at 2.
+
+Twenty years of a sleep disorder. Three sleep medications at super high doses that helped a little bit and were taking a toll on my body.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. Same room. Same bed. Different me.
+
+If you&#x27;ve done everything right and you still can&#x27;t sleep, read this.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-04.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">I did everything right. I still couldn&#x27;t sleep.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 04 (folder ads/ad-04)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-04">Copy headline</button></h4><div class="hltxt" id="h-ad-04">I did everything right. I still couldn&#x27;t sleep.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-04">Copy text</button></h4><div class="pt" id="t-ad-04">Twenty years of bad sleep. Three sleep medications. Three hours a night.
+
+Look at this bedroom. Blackout curtains. White noise machine. A fan. Cool sheets. No TV.
+
+I built this room to sleep in. It didn&#x27;t work.
+
+Let me tell you about a normal day back then.
+
+Up at 6 after maybe three hours. Coffee just to see straight. A full day of work and people who needed me. By 8 PM I had nothing left. Not tired. Emptied.
+
+And then the part I hated.
+
+Bed. Eyes closed. Brain goes.
+
+The meeting tomorrow. The bills. The call I forgot to return. None of it going anywhere. Just noise on a loop in the dark.
+
+Phone comes out. At least scrolling gives me something to do. Eyes burning by 1. Wide awake at 2.
+
+Twenty years of a sleep disorder. Three sleep medications at super high doses that helped a little bit and were taking a toll on my body.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. Same room. Same bed. Different me.
+
+If you&#x27;ve done everything right and you still can&#x27;t sleep, read this.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-05"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Three hours of sleep a night. Yes, I counted.
+For twenty years I had a sleep disorder. Then, almost overnight, it got… <button class="fb-seemore" type="button">See more</button></span><span class="full">Three hours of sleep a night. Yes, I counted.
+
+For twenty years I had a sleep disorder. Then, almost overnight, it got worse.
+
+Three hours. That was it.
+
+First it was my mornings.
+Then it was my work.
+Then it was everything.
+
+Coffee just to see straight. Eyes closing at my desk by two in the afternoon. Canceling plans because I didn&#x27;t have anything left.
+
+Another doctor.
+Another prescription.
+Another higher dose.
+
+Three sleep medications, all at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I thought this was just going to be my life.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you&#x27;re running on three hours and another prescription, read this.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-05.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What changed my sleep was not another prescription</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 05 (folder ads/ad-05)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-05">Copy headline</button></h4><div class="hltxt" id="h-ad-05">What changed my sleep was not another prescription</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-05">Copy text</button></h4><div class="pt" id="t-ad-05">Three hours of sleep a night. Yes, I counted.
+
+For twenty years I had a sleep disorder. Then, almost overnight, it got worse.
+
+Three hours. That was it.
+
+First it was my mornings.
+Then it was my work.
+Then it was everything.
+
+Coffee just to see straight. Eyes closing at my desk by two in the afternoon. Canceling plans because I didn&#x27;t have anything left.
+
+Another doctor.
+Another prescription.
+Another higher dose.
+
+Three sleep medications, all at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I thought this was just going to be my life.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you&#x27;re running on three hours and another prescription, read this.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-06"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you can&#x27;t sleep, this is for you.
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse. No more than three hours… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you can&#x27;t sleep, this is for you.
+
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse. No more than three hours a night.
+
+Twenty years of nights awake.
+Twenty years of canceled plans and foggy mornings and apologizing to the same people until they stopped expecting much.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit. They were also starting to take a toll on my body.
+
+Nobody ever asked why my body wouldn&#x27;t settle down on its own. They just kept making the dose stronger.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+So I wrote it on my mirror, because I want every woman who&#x27;s still awake at 2 AM to see it.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-06.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What women who can&#x27;t sleep are never told</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 06 (folder ads/ad-06)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-06">Copy headline</button></h4><div class="hltxt" id="h-ad-06">What women who can&#x27;t sleep are never told</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-06">Copy text</button></h4><div class="pt" id="t-ad-06">If you can&#x27;t sleep, this is for you.
+
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse. No more than three hours a night.
+
+Twenty years of nights awake.
+Twenty years of canceled plans and foggy mornings and apologizing to the same people until they stopped expecting much.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit. They were also starting to take a toll on my body.
+
+Nobody ever asked why my body wouldn&#x27;t settle down on its own. They just kept making the dose stronger.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+So I wrote it on my mirror, because I want every woman who&#x27;s still awake at 2 AM to see it.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-07"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;ve seen doctor after doctor about your sleep and you still wake up at 2 AM, read this.
+I&#x27;ve had a sleep disorder for… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;ve seen doctor after doctor about your sleep and you still wake up at 2 AM, read this.
+
+I&#x27;ve had a sleep disorder for twenty years. I&#x27;ve sat in a lot of exam rooms.
+
+By the time I walked in, I already knew what the plan would say. A higher dose. Or another prescription on top.
+
+Then it got worse, almost overnight. Three hours a night. That&#x27;s all my body would give me.
+
+Three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+What nobody looked at was why my body couldn&#x27;t settle into sleep on its own. Every answer was about knocking me out harder.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+I still see my doctor. But I wish someone had told me this twenty years ago.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-07.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What my doctor kept missing about my sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 07 (folder ads/ad-07)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-07">Copy headline</button></h4><div class="hltxt" id="h-ad-07">What my doctor kept missing about my sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-07">Copy text</button></h4><div class="pt" id="t-ad-07">If you&#x27;ve seen doctor after doctor about your sleep and you still wake up at 2 AM, read this.
+
+I&#x27;ve had a sleep disorder for twenty years. I&#x27;ve sat in a lot of exam rooms.
+
+By the time I walked in, I already knew what the plan would say. A higher dose. Or another prescription on top.
+
+Then it got worse, almost overnight. Three hours a night. That&#x27;s all my body would give me.
+
+Three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+What nobody looked at was why my body couldn&#x27;t settle into sleep on its own. Every answer was about knocking me out harder.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+I still see my doctor. But I wish someone had told me this twenty years ago.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-08"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;ve downloaded every sleep app, tried melatonin, and still wake up at 2 AM, read this.
+I did all of it. The apps. The… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;ve downloaded every sleep app, tried melatonin, and still wake up at 2 AM, read this.
+
+I did all of it. The apps. The white noise. Melatonin every single night because someone promised it would help. The teas. The no-screens rule. The same bedtime every night.
+
+And it was still there. Getting worse.
+
+Twenty years of a sleep disorder. Then, almost overnight, no more than three hours a night.
+
+My doctor had me on three different sleep medications at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Here&#x27;s what I wish someone had said: an app can&#x27;t settle a body that&#x27;s stuck &quot;on.&quot;
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+That&#x27;s me in the picture. Out the door early, and I actually feel like it.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-08.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Why sleep apps never fixed what was really keeping me up</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 08 (folder ads/ad-08)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-08">Copy headline</button></h4><div class="hltxt" id="h-ad-08">Why sleep apps never fixed what was really keeping me up</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-08">Copy text</button></h4><div class="pt" id="t-ad-08">If you&#x27;ve downloaded every sleep app, tried melatonin, and still wake up at 2 AM, read this.
+
+I did all of it. The apps. The white noise. Melatonin every single night because someone promised it would help. The teas. The no-screens rule. The same bedtime every night.
+
+And it was still there. Getting worse.
+
+Twenty years of a sleep disorder. Then, almost overnight, no more than three hours a night.
+
+My doctor had me on three different sleep medications at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Here&#x27;s what I wish someone had said: an app can&#x27;t settle a body that&#x27;s stuck &quot;on.&quot;
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+That&#x27;s me in the picture. Out the door early, and I actually feel like it.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-09"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;ve tried every sleep gadget out there and still wake up at 2 AM, read this.
+I&#x27;m a woman who has slept in an eye mask… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;ve tried every sleep gadget out there and still wake up at 2 AM, read this.
+
+I&#x27;m a woman who has slept in an eye mask and earplugs for years. Like that would do it.
+
+Twenty years of a sleep disorder. Masks, earplugs, white noise, blackout curtains. Then it got worse, almost overnight. No more than three hours a night.
+
+And nobody told me that none of it was ever going to get to the real problem.
+
+It only kept the light and noise out. My body was still stuck &quot;on&quot; underneath.
+
+My doctor had me on three different sleep medications, at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+I wish somebody had told me twenty years ago.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-09.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Finally stopped waking up at 2 AM</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 09 (folder ads/ad-09)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-09">Copy headline</button></h4><div class="hltxt" id="h-ad-09">Finally stopped waking up at 2 AM</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-09">Copy text</button></h4><div class="pt" id="t-ad-09">If you&#x27;ve tried every sleep gadget out there and still wake up at 2 AM, read this.
+
+I&#x27;m a woman who has slept in an eye mask and earplugs for years. Like that would do it.
+
+Twenty years of a sleep disorder. Masks, earplugs, white noise, blackout curtains. Then it got worse, almost overnight. No more than three hours a night.
+
+And nobody told me that none of it was ever going to get to the real problem.
+
+It only kept the light and noise out. My body was still stuck &quot;on&quot; underneath.
+
+My doctor had me on three different sleep medications, at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+I wish somebody had told me twenty years ago.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-10"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Three hours of sleep a night will have you napping in your car on your lunch break.
+That was me. Seat back, jacket over me… <button class="fb-seemore" type="button">See more</button></span><span class="full">Three hours of sleep a night will have you napping in your car on your lunch break.
+
+That was me. Seat back, jacket over me, alarm set for twenty minutes.
+
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse, almost overnight. No more than three hours a night.
+
+I&#x27;d fall asleep at 11. Wide awake by 2. Lie there until it was time to get up and do it all again.
+
+I was ready to buy a new mattress. New pillows. Anything.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Then a friend told me about something different. It cost a lot less than a new mattress.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you need that nap just to get through the day, read this first.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-10.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">From napping in my car to sleeping 8 hours a night</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 10 (folder ads/ad-10)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-10">Copy headline</button></h4><div class="hltxt" id="h-ad-10">From napping in my car to sleeping 8 hours a night</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-10">Copy text</button></h4><div class="pt" id="t-ad-10">Three hours of sleep a night will have you napping in your car on your lunch break.
+
+That was me. Seat back, jacket over me, alarm set for twenty minutes.
+
+I&#x27;ve had a sleep disorder for twenty years. Then it got worse, almost overnight. No more than three hours a night.
+
+I&#x27;d fall asleep at 11. Wide awake by 2. Lie there until it was time to get up and do it all again.
+
+I was ready to buy a new mattress. New pillows. Anything.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Then a friend told me about something different. It cost a lot less than a new mattress.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+If you need that nap just to get through the day, read this first.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-11"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you can&#x27;t sleep through the night, read this.
+For twenty years I didn&#x27;t admit to anyone how bad my sleep really was. Not… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you can&#x27;t sleep through the night, read this.
+
+For twenty years I didn&#x27;t admit to anyone how bad my sleep really was. Not my coworkers. Not my friends. Barely my doctor.
+
+Then it got worse, almost overnight. No more than three hours a night.
+
+I&#x27;d show up to a 9 AM meeting running on fumes. Coffee did nothing. By the afternoon I was struggling to stay upright.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Then a friend asked me one question about what I&#x27;d actually tried. And told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+This is me in the car before work now. I&#x27;d forgotten what it felt like to not be exhausted.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-11.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">If you can&#x27;t sleep through the night, read this</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 11 (folder ads/ad-11)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-11">Copy headline</button></h4><div class="hltxt" id="h-ad-11">If you can&#x27;t sleep through the night, read this</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-11">Copy text</button></h4><div class="pt" id="t-ad-11">If you can&#x27;t sleep through the night, read this.
+
+For twenty years I didn&#x27;t admit to anyone how bad my sleep really was. Not my coworkers. Not my friends. Barely my doctor.
+
+Then it got worse, almost overnight. No more than three hours a night.
+
+I&#x27;d show up to a 9 AM meeting running on fumes. Coffee did nothing. By the afternoon I was struggling to stay upright.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Then a friend asked me one question about what I&#x27;d actually tried. And told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+This is me in the car before work now. I&#x27;d forgotten what it felt like to not be exhausted.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-12"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I hadn&#x27;t slept through the night in twenty years.
+I watched a lot of sunrises like this one. Not because I got up early… <button class="fb-seemore" type="button">See more</button></span><span class="full">I hadn&#x27;t slept through the night in twenty years.
+
+I watched a lot of sunrises like this one. Not because I got up early. Because I never really went to sleep.
+
+And if you&#x27;ve tried melatonin, the prescriptions, the apps, the teas, and you still wake up at 2 AM with your heart racing and your brain spinning, there&#x27;s a good chance the same thing is happening to you.
+
+Then it got worse for me, almost overnight. No more than three hours a night.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I couldn&#x27;t sleep because my body was stuck &quot;on.&quot; Every answer I&#x27;d been given was about knocking it out harder.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. Now I sleep through the sunrise.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-12.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">I hadn&#x27;t slept through the night in 20 years. Here&#x27;s why.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 12 (folder ads/ad-12)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-12">Copy headline</button></h4><div class="hltxt" id="h-ad-12">I hadn&#x27;t slept through the night in 20 years. Here&#x27;s why.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-12">Copy text</button></h4><div class="pt" id="t-ad-12">I hadn&#x27;t slept through the night in twenty years.
+
+I watched a lot of sunrises like this one. Not because I got up early. Because I never really went to sleep.
+
+And if you&#x27;ve tried melatonin, the prescriptions, the apps, the teas, and you still wake up at 2 AM with your heart racing and your brain spinning, there&#x27;s a good chance the same thing is happening to you.
+
+Then it got worse for me, almost overnight. No more than three hours a night.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I couldn&#x27;t sleep because my body was stuck &quot;on.&quot; Every answer I&#x27;d been given was about knocking it out harder.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. Now I sleep through the sunrise.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-13"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Twenty years of bad sleep, written down night after night. None of it had the answer.
+Picture a woman at her kitchen table… <button class="fb-seemore" type="button">See more</button></span><span class="full">Twenty years of bad sleep, written down night after night. None of it had the answer.
+
+Picture a woman at her kitchen table at 2 AM with a spiral notebook. Writing down what time she went to bed. What time she woke up. What she ate. Which pill. What dose.
+
+Now picture a drawer full of those notebooks.
+
+That was me. I&#x27;ve had a sleep disorder for twenty years, and I tracked every bit of it, hoping the pattern would show me something.
+
+Then it got worse, almost overnight. No more than three hours a night.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I&#x27;m not going to tell you what finally changed yet. It took me twenty years to hear it, so it can take you two more minutes.
+
+A friend told me about something different. I slept 8 hours the very first night.
+
+There&#x27;s a new line in the last notebook. It just says: 8.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-13.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Twenty years of sleep notebooks, and none of them had the answer</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 13 (folder ads/ad-13)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-13">Copy headline</button></h4><div class="hltxt" id="h-ad-13">Twenty years of sleep notebooks, and none of them had the answer</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-13">Copy text</button></h4><div class="pt" id="t-ad-13">Twenty years of bad sleep, written down night after night. None of it had the answer.
+
+Picture a woman at her kitchen table at 2 AM with a spiral notebook. Writing down what time she went to bed. What time she woke up. What she ate. Which pill. What dose.
+
+Now picture a drawer full of those notebooks.
+
+That was me. I&#x27;ve had a sleep disorder for twenty years, and I tracked every bit of it, hoping the pattern would show me something.
+
+Then it got worse, almost overnight. No more than three hours a night.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+I&#x27;m not going to tell you what finally changed yet. It took me twenty years to hear it, so it can take you two more minutes.
+
+A friend told me about something different. I slept 8 hours the very first night.
+
+There&#x27;s a new line in the last notebook. It just says: 8.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-14"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;re on sleep medication and still nodding off at work after another three-hour night, this is for you.
+My doctor… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;re on sleep medication and still nodding off at work after another three-hour night, this is for you.
+
+My doctor couldn&#x27;t explain it.
+
+I&#x27;d had a sleep disorder for twenty years. Then, almost overnight, it got worse. No more than three hours a night.
+
+He tried a new prescription. Then another. Then a higher dose. Three sleep medications, all at super high doses.
+
+They helped a little bit. They were also starting to take a toll on my body.
+
+And still: 9 AM meeting, coffee in hand, eyes closing while someone presented slides.
+
+He was puzzled. I was exhausted.
+
+Then a friend told me about something different. Something neither of us had ever talked about.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+Read this before you spend another day fighting to keep your eyes open.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-14.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">My doctor couldn&#x27;t explain why I still couldn&#x27;t sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 14 (folder ads/ad-14)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-14">Copy headline</button></h4><div class="hltxt" id="h-ad-14">My doctor couldn&#x27;t explain why I still couldn&#x27;t sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-14">Copy text</button></h4><div class="pt" id="t-ad-14">If you&#x27;re on sleep medication and still nodding off at work after another three-hour night, this is for you.
+
+My doctor couldn&#x27;t explain it.
+
+I&#x27;d had a sleep disorder for twenty years. Then, almost overnight, it got worse. No more than three hours a night.
+
+He tried a new prescription. Then another. Then a higher dose. Three sleep medications, all at super high doses.
+
+They helped a little bit. They were also starting to take a toll on my body.
+
+And still: 9 AM meeting, coffee in hand, eyes closing while someone presented slides.
+
+He was puzzled. I was exhausted.
+
+Then a friend told me about something different. Something neither of us had ever talked about.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+Read this before you spend another day fighting to keep your eyes open.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-15"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Twenty years of a sleep disorder. Three hours a night. Three sleep medications.
+That&#x27;s what I was carrying into work every… <button class="fb-seemore" type="button">See more</button></span><span class="full">Twenty years of a sleep disorder. Three hours a night. Three sleep medications.
+
+That&#x27;s what I was carrying into work every morning. Last year a friend brought up something I can&#x27;t stop thinking about.
+
+I&#x27;m not exaggerating. I almost laughed the first time she told me what it was.
+
+Let me back up.
+
+My sleep had been bad for twenty years. Then, almost overnight, it got worse. No more than three hours a night. You learn to push through. Coffee in the parking lot before the sun is up.
+
+What you don&#x27;t sign up for is what it does to your body after that long.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+So when my friend told me about something different, I rolled my eyes.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-15.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What I finally did about my sleep after 20 years</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 15 (folder ads/ad-15)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-15">Copy headline</button></h4><div class="hltxt" id="h-ad-15">What I finally did about my sleep after 20 years</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-15">Copy text</button></h4><div class="pt" id="t-ad-15">Twenty years of a sleep disorder. Three hours a night. Three sleep medications.
+
+That&#x27;s what I was carrying into work every morning. Last year a friend brought up something I can&#x27;t stop thinking about.
+
+I&#x27;m not exaggerating. I almost laughed the first time she told me what it was.
+
+Let me back up.
+
+My sleep had been bad for twenty years. Then, almost overnight, it got worse. No more than three hours a night. You learn to push through. Coffee in the parking lot before the sun is up.
+
+What you don&#x27;t sign up for is what it does to your body after that long.
+
+My doctor had me on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+So when my friend told me about something different, I rolled my eyes.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-16"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;re on more than one sleep medication and still only get three hours a night, read this.
+My friend and I are the same… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;re on more than one sleep medication and still only get three hours a night, read this.
+
+My friend and I are the same age. We both had terrible sleep. We both had the speech from our doctors.
+
+She started sleeping. I didn&#x27;t.
+
+It took me a while to find out why.
+
+Let me back up, because I know some of you are where I was.
+
+Twenty years of a sleep disorder. Then, almost overnight, no more than three hours a night. My doctor had me on three different sleep medications at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+When I finally asked her what she was doing differently, it had nothing to do with a stronger pill.
+
+I tried it. I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+You&#x27;ll wish you&#x27;d asked sooner. I know I do.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-16.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Found out why my sleep medications barely worked</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 16 (folder ads/ad-16)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-16">Copy headline</button></h4><div class="hltxt" id="h-ad-16">Found out why my sleep medications barely worked</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-16">Copy text</button></h4><div class="pt" id="t-ad-16">If you&#x27;re on more than one sleep medication and still only get three hours a night, read this.
+
+My friend and I are the same age. We both had terrible sleep. We both had the speech from our doctors.
+
+She started sleeping. I didn&#x27;t.
+
+It took me a while to find out why.
+
+Let me back up, because I know some of you are where I was.
+
+Twenty years of a sleep disorder. Then, almost overnight, no more than three hours a night. My doctor had me on three different sleep medications at super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+When I finally asked her what she was doing differently, it had nothing to do with a stronger pill.
+
+I tried it. I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+You&#x27;ll wish you&#x27;d asked sooner. I know I do.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-17"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If your sleep medication worked at first and now barely does anything, read this.
+I know the pattern by heart, because I… <button class="fb-seemore" type="button">See more</button></span><span class="full">If your sleep medication worked at first and now barely does anything, read this.
+
+I know the pattern by heart, because I lived it for twenty years.
+
+A new prescription. A few good weeks. Then it fades. Then the dose goes up. Then a second prescription on top.
+
+I&#x27;d had a sleep disorder for twenty years. Then, almost overnight, it got worse. No more than three hours a night.
+
+By the end I was on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Every month, another white bag from the pharmacy.
+
+What I finally understood is that every answer I&#x27;d been given was about knocking my body out harder, not about why it couldn&#x27;t settle down on its own.
+
+Then a friend told me about something different. I slept 8 hours the very first night.
+
+Take two minutes and read this.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-17.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">This is why sleep medication stops working for some women</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 17 (folder ads/ad-17)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-17">Copy headline</button></h4><div class="hltxt" id="h-ad-17">This is why sleep medication stops working for some women</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-17">Copy text</button></h4><div class="pt" id="t-ad-17">If your sleep medication worked at first and now barely does anything, read this.
+
+I know the pattern by heart, because I lived it for twenty years.
+
+A new prescription. A few good weeks. Then it fades. Then the dose goes up. Then a second prescription on top.
+
+I&#x27;d had a sleep disorder for twenty years. Then, almost overnight, it got worse. No more than three hours a night.
+
+By the end I was on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Every month, another white bag from the pharmacy.
+
+What I finally understood is that every answer I&#x27;d been given was about knocking my body out harder, not about why it couldn&#x27;t settle down on its own.
+
+Then a friend told me about something different. I slept 8 hours the very first night.
+
+Take two minutes and read this.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-18"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If they keep raising your sleep medication dose and you still wake up at 2 AM, read this.
+I&#x27;ve had a sleep disorder for… <button class="fb-seemore" type="button">See more</button></span><span class="full">If they keep raising your sleep medication dose and you still wake up at 2 AM, read this.
+
+I&#x27;ve had a sleep disorder for twenty years. Every time it got worse, the answer was the same: a higher dose.
+
+Then, almost overnight, it got a lot worse. No more than three hours a night.
+
+By then I was on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Now I know why the doses kept climbing and my sleep didn&#x27;t follow.
+
+My body wasn&#x27;t missing a stronger pill. It was stuck &quot;on,&quot; and nothing I&#x27;d been given was helping it wind down by itself.
+
+A friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+That&#x27;s me in the driveway, heading out, actually awake.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-18.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Raising my dose never fixed my 2 AM wake-ups</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 18 (folder ads/ad-18)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-18">Copy headline</button></h4><div class="hltxt" id="h-ad-18">Raising my dose never fixed my 2 AM wake-ups</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-18">Copy text</button></h4><div class="pt" id="t-ad-18">If they keep raising your sleep medication dose and you still wake up at 2 AM, read this.
+
+I&#x27;ve had a sleep disorder for twenty years. Every time it got worse, the answer was the same: a higher dose.
+
+Then, almost overnight, it got a lot worse. No more than three hours a night.
+
+By then I was on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+Now I know why the doses kept climbing and my sleep didn&#x27;t follow.
+
+My body wasn&#x27;t missing a stronger pill. It was stuck &quot;on,&quot; and nothing I&#x27;d been given was helping it wind down by itself.
+
+A friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+That&#x27;s me in the driveway, heading out, actually awake.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-19"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Three sleep medications. Super high doses. Still three hours of sleep a night.
+I picked up those prescriptions every month… <button class="fb-seemore" type="button">See more</button></span><span class="full">Three sleep medications. Super high doses. Still three hours of sleep a night.
+
+I picked up those prescriptions every month for years. I took them exactly the way I was told.
+
+I&#x27;ve had a sleep disorder for twenty years. Then, almost overnight, it got worse. No more than three hours a night.
+
+The medications helped a little bit. But I was on super high doses, and they were starting to take a toll on my body.
+
+Look at what a night looked like for me. Awake again and again in the middle of the night, right when I should have been in my deepest sleep.
+
+Nobody was asking why my body couldn&#x27;t stay asleep on its own. The answer was always a stronger pill.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-19.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What three sleep medications were doing to my body</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 19 (folder ads/ad-19)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-19">Copy headline</button></h4><div class="hltxt" id="h-ad-19">What three sleep medications were doing to my body</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-19">Copy text</button></h4><div class="pt" id="t-ad-19">Three sleep medications. Super high doses. Still three hours of sleep a night.
+
+I picked up those prescriptions every month for years. I took them exactly the way I was told.
+
+I&#x27;ve had a sleep disorder for twenty years. Then, almost overnight, it got worse. No more than three hours a night.
+
+The medications helped a little bit. But I was on super high doses, and they were starting to take a toll on my body.
+
+Look at what a night looked like for me. Awake again and again in the middle of the night, right when I should have been in my deepest sleep.
+
+Nobody was asking why my body couldn&#x27;t stay asleep on its own. The answer was always a stronger pill.
+
+Then a friend told me about something different.
+
+I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+👇 The whole story is on the page.</div></div></div><div class="feed-row" id="ad-20"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If you&#x27;ve been on sleeping pills for years and still can&#x27;t get more than a few hours, I hope this helps you.
+I started on… <button class="fb-seemore" type="button">See more</button></span><span class="full">If you&#x27;ve been on sleeping pills for years and still can&#x27;t get more than a few hours, I hope this helps you.
+
+I started on sleep medication a long time ago. I&#x27;ve had a sleep disorder for twenty years.
+
+At first, one prescription. Then the dose went up. Then another prescription on top of that.
+
+Then, almost overnight, it got worse. No more than three hours a night.
+
+By then I was on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+This is what my lunch breaks looked like. Too tired to talk to anyone.
+
+It took one conversation with a friend to find out what I&#x27;d been missing all those years.
+
+I tried what she told me about. I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+I&#x27;m sharing what I found because nobody shared it with me.
+
+👇 The whole story is on the page. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/ad-20.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Nobody told me this when I started sleeping pills. Hope it helps someone here.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 20 (folder ads/ad-20)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-20">Copy headline</button></h4><div class="hltxt" id="h-ad-20">Nobody told me this when I started sleeping pills. Hope it helps someone here.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-20">Copy text</button></h4><div class="pt" id="t-ad-20">If you&#x27;ve been on sleeping pills for years and still can&#x27;t get more than a few hours, I hope this helps you.
+
+I started on sleep medication a long time ago. I&#x27;ve had a sleep disorder for twenty years.
+
+At first, one prescription. Then the dose went up. Then another prescription on top of that.
+
+Then, almost overnight, it got worse. No more than three hours a night.
+
+By then I was on three different sleep medications. Super high doses. They helped a little bit, and they were starting to take a toll on my body.
+
+This is what my lunch breaks looked like. Too tired to talk to anyone.
+
+It took one conversation with a friend to find out what I&#x27;d been missing all those years.
+
+I tried what she told me about. I slept 8 hours the very first night. I&#x27;ve woken up feeling refreshed every morning since.
+
+I&#x27;m sharing what I found because nobody shared it with me.
+
+👇 The whole story is on the page.</div></div></div></div>
+
+<div class="section-header">Your path from here to live ads</div>
+<div class="box white"><ol class="steps">
+<li><b>Download the package.</b> <a class="btn sm" href="adult-sleep-20-more-ads.zip" download>DOWNLOAD THE ZIP</a><br><span class="done">Done when: you've unzipped it and opened START-HERE.html.</span></li>
+<li><b>Add the 20 ads to your Adult Sleep ad set.</b> 20 single-image ads, each with its own text and headline, all pointing at your page 1 (START-HERE has the steps).<br><span class="done">Done when: all 20 are built and approved in Ads Manager.</span></li>
+</ol></div>
+<p class="small">Built by The Prompted</p>
+</div><script>
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('.fb-seemore');
+  if(b){b.closest('.fb-body').classList.toggle('open');return;}
+  var c=ev.target.closest('.cbtn');
+  if(c){var t=document.getElementById(c.dataset.src).innerText;
+    var done=function(){var o=c.textContent;c.textContent='Copied';setTimeout(function(){c.textContent=o},1400)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done)}
+    else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}}
+});
+</script></body></html>
