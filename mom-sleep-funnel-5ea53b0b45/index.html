@@ -1,0 +1,969 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mom's Arthritis Sleep Funnel</title><style>/* PromptedOS design system (matches the GVN pages on gvn-reports): light page, 2px black borders, offset shadows, monospace headers, teal accent. Single light look by design. */
+:root{
+  --bg-page:#F8F8F7; --bg-white:#ffffff; --bg-yellow:#FFFDE7; --bg-blue:#EBF9FF; --bg-green:#E8F5E9;
+  --accent-teal:#53DBC9; --text-black:#000000; --text-dark:#1a1a1a; --text-gray:#4a4a4a; --text-muted:#6b6b6b;
+  --shadow-lg:-0.31rem 0.31rem 0 0 #383838; --shadow-sm:-0.19rem 0.19rem 0 0 #383838; --border:2px solid #000;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--text-dark);background:var(--bg-page)}
+.container{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 3rem}
+h1,h2,h3{font-family:var(--mono);font-weight:700;color:var(--text-black)}
+h1{font-size:1.9rem;line-height:1.2;text-wrap:balance}
+h2{font-size:1.2rem}
+.header-card{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.5rem;margin-bottom:1.5rem}
+.header-card p{color:var(--text-gray);margin-top:.75rem;max-width:68ch}
+.tag{display:inline-block;background:var(--accent-teal);border:var(--border);padding:.25rem .75rem;font-family:var(--mono);font-size:.7rem;font-weight:700;margin-bottom:.75rem}
+.box{border:var(--border);box-shadow:var(--shadow-sm);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.box.yellow{background:var(--bg-yellow)} .box.blue{background:var(--bg-blue)} .box.white{background:var(--bg-white)}
+.box h2{font-size:1rem;margin-bottom:.4rem}
+.box p{margin-top:.5rem;max-width:72ch}
+.section-header{background:#000;color:var(--accent-teal);padding:.6rem 1rem;margin:2.25rem 0 1rem;font-family:var(--mono);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;box-shadow:var(--shadow-sm)}
+.sub{color:var(--text-gray);margin:-.25rem 0 1rem;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.vcard{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-bottom:var(--border)}
+.vbody{padding:.7rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+.brand{font-family:var(--mono);font-weight:700;font-size:.9rem}
+.vmeta{font-family:var(--mono);font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.why{font-size:.85rem;color:var(--text-gray)}
+.steps{padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:.75rem}
+.app{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);padding:.9rem 1rem}
+.app b{font-family:var(--mono)}
+.app .pill{display:inline-block;background:var(--accent-teal);border:1.5px solid #000;font-family:var(--mono);font-size:.62rem;font-weight:700;padding:.1rem .45rem;margin-left:.35rem;vertical-align:2px}
+.app p{font-size:.9rem;color:var(--text-gray);margin-top:.3rem}
+.small{font-size:.85rem;color:var(--text-muted);margin-top:.6rem}
+.btn{font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--accent-teal);color:#000;border:var(--border);box-shadow:var(--shadow-sm);padding:.55rem 1rem;cursor:pointer}
+.btn:active{transform:translate(-2px,2px);box-shadow:-.1rem .1rem 0 0 #383838}
+.btn.sm{font-size:.72rem;padding:.3rem .65rem}
+.toast{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#2a9d8f}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.jump a{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#000;text-decoration:none;background:var(--bg-white);border:var(--border);padding:.25rem .6rem}
+.shot{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start;background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.25rem;margin-bottom:1.75rem}
+.phone{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));width:100%;max-width:260px;aspect-ratio:9/16;border:var(--border);box-shadow:var(--shadow-sm);overflow:hidden;background:#111}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.script{min-width:0}
+.num{font-family:var(--mono);font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.head{font-family:var(--mono);font-weight:700;font-size:1.1rem;line-height:1.35;margin:.25rem 0 .6rem;color:#000}
+.meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:.5rem;font-size:.85rem;color:var(--text-muted)}
+.beat h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-gray);margin:1.1rem 0 .35rem;padding-top:.6rem;border-top:1px dashed #bbb}
+.beat p{font-size:1.05rem;line-height:1.65;margin-bottom:.7rem;max-width:64ch}
+#out{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--accent-teal);outline-offset:2px}
+@media (max-width:700px){
+  h1{font-size:1.5rem}
+  .shot{grid-template-columns:1fr}
+  .phone{position:static;max-width:220px;margin:0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+}
+
+
+.adc{margin:0;background:#fff;border:var(--border);box-shadow:var(--shadow-sm)} .adc img{display:block;width:100%;border-bottom:var(--border)}
+.adc figcaption{font-family:var(--mono);font-size:.72rem;padding:.3rem .55rem;color:var(--text-muted)}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.pages a{display:block;background:#fff;border:var(--border);box-shadow:var(--shadow-sm);padding:1rem;color:#000;text-decoration:none}
+.pages a b{font-family:var(--mono);display:block} .pages a span{color:var(--text-gray);font-size:.9rem}
+a.btn{display:inline-block;text-decoration:none} .steps li{margin-bottom:.35rem} .done{color:var(--text-gray);font-size:.92rem}
+.feed{display:grid;gap:26px;max-width:1000px;margin:0 auto}
+.feed-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:900px){.feed-row{grid-template-columns:500px 1fr}}
+.fb-post{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.4;color:#050505;border:1px solid #dadde1;border-radius:8px;overflow:hidden;max-width:500px;width:100%;position:relative}
+.fb-header{display:flex;align-items:center;padding:12px 12px 8px}
+.fb-avatar{width:40px;height:40px;border-radius:50%;border:1px solid #dadde1;flex-shrink:0;background:#fff;object-fit:cover}
+.fb-meta{margin-left:8px;flex:1}
+.fb-page-name{font-size:15px;font-weight:600;line-height:1.2}
+.sponsored{font-size:13px;color:#65676b}
+.fb-more{color:#65676b;padding:0 4px;font-size:18px;letter-spacing:1px}
+.fb-body{padding:0 12px 10px;font-size:15px;white-space:pre-line;word-wrap:break-word}
+.fb-body .full{display:none} .fb-body.open .full{display:inline} .fb-body.open .prev{display:none}
+.fb-seemore{background:none;border:0;padding:0;font:600 15px -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#65676b;cursor:pointer}
+.fb-image{width:100%;display:block;background:#000;aspect-ratio:1/1;object-fit:cover}
+.fb-link-card{background:#f0f2f5;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fb-link-info{flex:1;min-width:0}
+.fb-link-domain{font-size:12px;color:#65676b;text-transform:uppercase;letter-spacing:.2px}
+.fb-link-headline{font-size:16px;font-weight:600;line-height:1.25;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fb-cta{background:#e4e6eb;color:#050505;border:none;padding:8px 12px;border-radius:6px;font-size:15px;font-weight:600;white-space:nowrap}
+.fb-actions{display:flex;border-top:1px solid #dadde1;margin:0 12px;padding:4px 0}
+.fb-action{flex:1;padding:6px;text-align:center;color:#65676b;font-size:15px;font-weight:600}
+.fb-id{position:absolute;top:10px;right:44px;background:#d62d20;color:#fff;font-weight:800;font-size:18px;padding:3px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.copyblk{background:#fff;border:1px solid #dadde1;border-radius:8px;padding:12px 14px;font:15px/1.5 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#1a1a1a}
+.copyblk h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#65676b;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copyblk .cbtn{font:600 13px -apple-system,Helvetica,Arial,sans-serif;background:#1877f2;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;text-transform:none;letter-spacing:0}
+.copyblk .hltxt{font-weight:700;margin-bottom:12px}
+.copyblk .pt{white-space:pre-line;max-height:240px;overflow-y:auto;border-top:1px solid #eee;padding-top:8px}
+.copyblk details summary{cursor:pointer;color:#1877f2;font-weight:600}
+</style></head>
+<body><div class="container">
+<div class="header-card"><span class="tag">GREEN VALLEY NUTRITION</span>
+<h1 style="margin-top:.75rem">Mom's Arthritis Sleep Funnel</h1>
+<p>A new version of your adult sleep funnel, for a different buyer: the grown daughter or son of a parent with arthritis who can't sleep. Same skeleton as the adult sleep funnel, told by the daughter about her mom.</p>
+<p>The story comes from a real review on your site. Jessica D. (CBN gummies): "My mom has always had trouble sleeping due to her arthritis, and these CBN gummies have helped her more than anything else." The page only claims sleep, never pain relief.</p>
+<p>It sells Sleepy Night CBN Gummies, buy one get one, with BOGOFAM, the same offer and cart as the adult sleep funnel.</p></div>
+
+<div class="section-header">Read the funnel</div>
+<div class="pages"><a href="page-1/"><b>Page 1 →</b><span>The story and the hook. No product, CBD or hemp on this page, same as your other story funnels.</span></a>
+<a href="page-2/"><b>Page 2 →</b><span>Jessica's story, the turn to the gummies, and the BOGO offer.</span></a></div>
+
+<div class="section-header">The 30 ads</div>
+<p class="sub">Each one borrows the idea of a long-running ad (other brands' ads that ran 60 to 200 days, or your own autism ads that sold), rebuilt as a moment from Jessica and her mom's life. Every ad has its own text and headline, and none of them show the jar or say CBD, CBN or hemp, since that's what Meta has been disapproving. Each ad is shown as it will look in the feed; tap "See more" to open the text. The copy buttons beside it copy the headline and text exactly as they go into Ads Manager.</p>
+<div class="feed"><div class="feed-row" id="ad-01"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis got her kicked out of her own bed.
+Most nights she ended up in this recliner instead, with a heating pad… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis got her kicked out of her own bed.
+
+Most nights she ended up in this recliner instead, with a heating pad on her knees, waiting for morning.
+
+Lying down is when her joints hurt the most. So around 2 AM she&#x27;d give up on the bed and come out here.
+
+We tried everything we were told to try. Pain pills before bed. Sleep aids from the drugstore that left her groggy and unsteady. Extra pillows. A new mattress.
+
+A little better, never enough.
+
+What nobody told us is that her pain and her sleep were feeding each other. Every bad night made the next day&#x27;s pain feel worse.
+
+Then we found one thing that helped her more than anything else we&#x27;d tried.
+
+It wasn&#x27;t another prescription.
+
+👇 Here&#x27;s what we tried, why none of it lasted, and what finally got her out of that chair. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-recliner.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom slept in this chair for years</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 01 (folder ads/ad-01)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-01">Copy headline</button></h4><div class="hltxt" id="h-ad-01">Mom slept in this chair for years</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-01">Copy text</button></h4><div class="pt" id="t-ad-01">My mom&#x27;s arthritis got her kicked out of her own bed.
+
+Most nights she ended up in this recliner instead, with a heating pad on her knees, waiting for morning.
+
+Lying down is when her joints hurt the most. So around 2 AM she&#x27;d give up on the bed and come out here.
+
+We tried everything we were told to try. Pain pills before bed. Sleep aids from the drugstore that left her groggy and unsteady. Extra pillows. A new mattress.
+
+A little better, never enough.
+
+What nobody told us is that her pain and her sleep were feeding each other. Every bad night made the next day&#x27;s pain feel worse.
+
+Then we found one thing that helped her more than anything else we&#x27;d tried.
+
+It wasn&#x27;t another prescription.
+
+👇 Here&#x27;s what we tried, why none of it lasted, and what finally got her out of that chair. Read it here.</div></div></div><div class="feed-row" id="ad-02"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis turned me into a night owl.
+She was awake in pain, so I was awake too, here at my kitchen table, reading… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis turned me into a night owl.
+
+She was awake in pain, so I was awake too, here at my kitchen table, reading everything I could find.
+
+It&#x27;s been that way for as long as I can remember.
+
+Her doctors gave her pain pills. The drugstore sold us sleep aids. We bought pillows, heating pads, a new mattress.
+
+None of it lasted.
+
+What I finally understood is that we&#x27;d been treating one thing at a time. The pain. Or the sleep. But for my mom, the two were tangled together.
+
+Once I saw that, I went looking for something different. And I found one thing that helped her more than anything else.
+
+👇 I wrote down everything I learned at that table. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-desk.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What I found out about Mom&#x27;s sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 02 (folder ads/ad-02)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-02">Copy headline</button></h4><div class="hltxt" id="h-ad-02">What I found out about Mom&#x27;s sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-02">Copy text</button></h4><div class="pt" id="t-ad-02">My mom&#x27;s arthritis turned me into a night owl.
+
+She was awake in pain, so I was awake too, here at my kitchen table, reading everything I could find.
+
+It&#x27;s been that way for as long as I can remember.
+
+Her doctors gave her pain pills. The drugstore sold us sleep aids. We bought pillows, heating pads, a new mattress.
+
+None of it lasted.
+
+What I finally understood is that we&#x27;d been treating one thing at a time. The pain. Or the sleep. But for my mom, the two were tangled together.
+
+Once I saw that, I went looking for something different. And I found one thing that helped her more than anything else.
+
+👇 I wrote down everything I learned at that table. Read it here.</div></div></div><div class="feed-row" id="ad-03"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Daytime was the easy part of my mom&#x27;s arthritis.
+Nighttime was the hard part. Lying down is when her joints hurt the most… <button class="fb-seemore" type="button">See more</button></span><span class="full">Daytime was the easy part of my mom&#x27;s arthritis.
+
+Nighttime was the hard part. Lying down is when her joints hurt the most. Bed at 10. Up at 2 when the pain woke her. The rest of the night in the recliner with a heating pad.
+
+Pain pills wore off. Sleep aids left her groggy and unsteady. Pillows and a new mattress helped a little, never enough.
+
+What nobody told us: the pain kept her up, and every bad night made the next day&#x27;s pain feel worse.
+
+Then we found one gentle, natural thing that helped her more than anything else we&#x27;d tried.
+
+No new prescription. No stronger sleeping pill.
+
+👇 Here&#x27;s what nobody told us about pain and sleep. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-asleep-box.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">This one thing finally helped her</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 03 (folder ads/ad-03)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-03">Copy headline</button></h4><div class="hltxt" id="h-ad-03">This one thing finally helped her</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-03">Copy text</button></h4><div class="pt" id="t-ad-03">Daytime was the easy part of my mom&#x27;s arthritis.
+
+Nighttime was the hard part. Lying down is when her joints hurt the most. Bed at 10. Up at 2 when the pain woke her. The rest of the night in the recliner with a heating pad.
+
+Pain pills wore off. Sleep aids left her groggy and unsteady. Pillows and a new mattress helped a little, never enough.
+
+What nobody told us: the pain kept her up, and every bad night made the next day&#x27;s pain feel worse.
+
+Then we found one gentle, natural thing that helped her more than anything else we&#x27;d tried.
+
+No new prescription. No stronger sleeping pill.
+
+👇 Here&#x27;s what nobody told us about pain and sleep. Read it here.</div></div></div><div class="feed-row" id="ad-04"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom has arthritis, and she gets out of bed at 2 AM on purpose.
+The hallway light is on again.
+I already know what I&#x27;ll… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom has arthritis, and she gets out of bed at 2 AM on purpose.
+
+The hallway light is on again.
+
+I already know what I&#x27;ll find. Mom&#x27;s bed, covers thrown back, empty. And Mom in the living room in her recliner.
+
+Lying down is when it hurts the most. Every time she rolls over, the pain wakes her up. Sitting up in her recliner is the only way she gets any rest.
+
+In the morning she&#x27;ll say what she always says. &quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+But I can see it. She&#x27;s tired all day. Quieter than she used to be.
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. And everyone told us, &quot;That&#x27;s just part of getting older.&quot;
+
+I didn&#x27;t accept that.
+
+👇 Here&#x27;s what nobody told us, and the one thing that finally helped her. Read it before another 2 AM. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-emptybed.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">2 AM, and Mom&#x27;s bed is empty again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 04 (folder ads/ad-04)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-04">Copy headline</button></h4><div class="hltxt" id="h-ad-04">2 AM, and Mom&#x27;s bed is empty again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-04">Copy text</button></h4><div class="pt" id="t-ad-04">My mom has arthritis, and she gets out of bed at 2 AM on purpose.
+
+The hallway light is on again.
+
+I already know what I&#x27;ll find. Mom&#x27;s bed, covers thrown back, empty. And Mom in the living room in her recliner.
+
+Lying down is when it hurts the most. Every time she rolls over, the pain wakes her up. Sitting up in her recliner is the only way she gets any rest.
+
+In the morning she&#x27;ll say what she always says. &quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+But I can see it. She&#x27;s tired all day. Quieter than she used to be.
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. And everyone told us, &quot;That&#x27;s just part of getting older.&quot;
+
+I didn&#x27;t accept that.
+
+👇 Here&#x27;s what nobody told us, and the one thing that finally helped her. Read it before another 2 AM.</div></div></div><div class="feed-row" id="ad-05"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">The worst place for my mom&#x27;s arthritis is her bed.
+You&#x27;d think it would be the one place her joints could rest. It&#x27;s the… <button class="fb-seemore" type="button">See more</button></span><span class="full">The worst place for my mom&#x27;s arthritis is her bed.
+
+You&#x27;d think it would be the one place her joints could rest. It&#x27;s the opposite.
+
+Lying down is when her hips, hands and knees hurt the most. So she&#x27;d sit on the edge of the bed in the middle of the night, rubbing her knuckles, waiting for it to ease up.
+
+It rarely did.
+
+Here&#x27;s the part nobody explained to us: the pain keeps her awake, and every night without real sleep makes the next day&#x27;s pain feel worse. Worse pain. Worse sleep. Worse pain.
+
+Pain pills and sleep aids each went after one half of that loop. That&#x27;s why none of it lasted.
+
+What finally helped her more than anything else worked differently.
+
+👇 Here&#x27;s what we learned about that loop. Take three minutes. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-edgebed.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Why her arthritis hurts most in bed</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 05 (folder ads/ad-05)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-05">Copy headline</button></h4><div class="hltxt" id="h-ad-05">Why her arthritis hurts most in bed</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-05">Copy text</button></h4><div class="pt" id="t-ad-05">The worst place for my mom&#x27;s arthritis is her bed.
+
+You&#x27;d think it would be the one place her joints could rest. It&#x27;s the opposite.
+
+Lying down is when her hips, hands and knees hurt the most. So she&#x27;d sit on the edge of the bed in the middle of the night, rubbing her knuckles, waiting for it to ease up.
+
+It rarely did.
+
+Here&#x27;s the part nobody explained to us: the pain keeps her awake, and every night without real sleep makes the next day&#x27;s pain feel worse. Worse pain. Worse sleep. Worse pain.
+
+Pain pills and sleep aids each went after one half of that loop. That&#x27;s why none of it lasted.
+
+What finally helped her more than anything else worked differently.
+
+👇 Here&#x27;s what we learned about that loop. Take three minutes.</div></div></div><div class="feed-row" id="ad-06"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis has a catchphrase.
+I took this at breakfast with her, after another night it kept her up.
+I asked how she… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis has a catchphrase.
+
+I took this at breakfast with her, after another night it kept her up.
+
+I asked how she slept. She said what she always says.
+
+&quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+She wasn&#x27;t fine. She was up at 2 AM again, then in the recliner until morning.
+
+If you have a parent who says &quot;I&#x27;m fine&quot; while you watch them get more tired every year, you know this feeling.
+
+We tried the pain pills, the drugstore sleep aids, the heating pads and the new mattress. None of it lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 If your mom says &quot;I&#x27;m fine&quot; too, read our story here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-diner.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">&quot;I&#x27;m fine, honey. Just a long night.&quot;</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 06 (folder ads/ad-06)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-06">Copy headline</button></h4><div class="hltxt" id="h-ad-06">&quot;I&#x27;m fine, honey. Just a long night.&quot;</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-06">Copy text</button></h4><div class="pt" id="t-ad-06">My mom&#x27;s arthritis has a catchphrase.
+
+I took this at breakfast with her, after another night it kept her up.
+
+I asked how she slept. She said what she always says.
+
+&quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+She wasn&#x27;t fine. She was up at 2 AM again, then in the recliner until morning.
+
+If you have a parent who says &quot;I&#x27;m fine&quot; while you watch them get more tired every year, you know this feeling.
+
+We tried the pain pills, the drugstore sleep aids, the heating pads and the new mattress. None of it lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 If your mom says &quot;I&#x27;m fine&quot; too, read our story here.</div></div></div><div class="feed-row" id="ad-07"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis was always worst after a full night in bed.
+Because a night in bed never meant a night of sleep. After… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis was always worst after a full night in bed.
+
+Because a night in bed never meant a night of sleep. After another night of being woken up by the pain, my mom would sit at her kitchen table, stiff and sore before the day even started, writing her list as slowly as her fingers would let her.
+
+She stopped doing the things she loves. The walks. The gardening. The visits.
+
+Not because she didn&#x27;t want to. Because she just didn&#x27;t have it in her anymore.
+
+We thought it was just her joints. What we didn&#x27;t understand is how much the lost sleep was making everything worse.
+
+Pain pills, sleep aids, heating pads, a new mattress. We tried them all.
+
+Then one thing helped her more than anything else.
+
+👇 Here&#x27;s what changed for her mornings. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-list.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">When even mornings got hard for Mom</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 07 (folder ads/ad-07)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-07">Copy headline</button></h4><div class="hltxt" id="h-ad-07">When even mornings got hard for Mom</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-07">Copy text</button></h4><div class="pt" id="t-ad-07">My mom&#x27;s arthritis was always worst after a full night in bed.
+
+Because a night in bed never meant a night of sleep. After another night of being woken up by the pain, my mom would sit at her kitchen table, stiff and sore before the day even started, writing her list as slowly as her fingers would let her.
+
+She stopped doing the things she loves. The walks. The gardening. The visits.
+
+Not because she didn&#x27;t want to. Because she just didn&#x27;t have it in her anymore.
+
+We thought it was just her joints. What we didn&#x27;t understand is how much the lost sleep was making everything worse.
+
+Pain pills, sleep aids, heating pads, a new mattress. We tried them all.
+
+Then one thing helped her more than anything else.
+
+👇 Here&#x27;s what changed for her mornings. Read it here.</div></div></div><div class="feed-row" id="ad-08"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom with arthritis has had the same bedtime partner for years. It plugs into the wall.
+A heating pad. Some nights on her… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom with arthritis has had the same bedtime partner for years. It plugs into the wall.
+
+A heating pad. Some nights on her knees, some nights on her hips, some nights on her hands.
+
+It helped a little. Like everything else we tried for her pain and her sleep, it never helped enough.
+
+Pain pills wore off around 2 AM.
+Drugstore sleep aids left her groggy and unsteady the next morning.
+The extra pillows and the new mattress didn&#x27;t change much.
+
+And everyone said, &quot;That&#x27;s just part of getting older.&quot;
+
+What nobody told us is that her pain and her sleep were feeding each other, and that&#x27;s why fixing one at a time never worked.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we found, and why it worked when the heating pad didn&#x27;t. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-heatingpad.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom slept with this every night</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 08 (folder ads/ad-08)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-08">Copy headline</button></h4><div class="hltxt" id="h-ad-08">Mom slept with this every night</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-08">Copy text</button></h4><div class="pt" id="t-ad-08">My mom with arthritis has had the same bedtime partner for years. It plugs into the wall.
+
+A heating pad. Some nights on her knees, some nights on her hips, some nights on her hands.
+
+It helped a little. Like everything else we tried for her pain and her sleep, it never helped enough.
+
+Pain pills wore off around 2 AM.
+Drugstore sleep aids left her groggy and unsteady the next morning.
+The extra pillows and the new mattress didn&#x27;t change much.
+
+And everyone said, &quot;That&#x27;s just part of getting older.&quot;
+
+What nobody told us is that her pain and her sleep were feeding each other, and that&#x27;s why fixing one at a time never worked.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we found, and why it worked when the heating pad didn&#x27;t. Read it here.</div></div></div><div class="feed-row" id="ad-09"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis made her a late-night TV watcher.
+This was her view most nights.
+Not the ceiling of her bedroom. The TV… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis made her a late-night TV watcher.
+
+This was her view most nights.
+
+Not the ceiling of her bedroom. The TV in the living room, her feet up on the recliner, a heating pad on her knees, waiting for morning.
+
+Lying down hurt the most. So she stopped trying.
+
+We did everything we were told. Pain pills. Sleep aids. Pillows. A new mattress.
+
+None of it lasted, and now I understand why. Her pain and her sleep were stuck in a loop, and every one of those fixes only went after half of it.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s her story. Read it tonight. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-feet.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">This was Mom&#x27;s view at 2 AM</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 09 (folder ads/ad-09)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-09">Copy headline</button></h4><div class="hltxt" id="h-ad-09">This was Mom&#x27;s view at 2 AM</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-09">Copy text</button></h4><div class="pt" id="t-ad-09">My mom&#x27;s arthritis made her a late-night TV watcher.
+
+This was her view most nights.
+
+Not the ceiling of her bedroom. The TV in the living room, her feet up on the recliner, a heating pad on her knees, waiting for morning.
+
+Lying down hurt the most. So she stopped trying.
+
+We did everything we were told. Pain pills. Sleep aids. Pillows. A new mattress.
+
+None of it lasted, and now I understand why. Her pain and her sleep were stuck in a loop, and every one of those fixes only went after half of it.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s her story. Read it tonight.</div></div></div><div class="feed-row" id="ad-10"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom with arthritis used to spend whole Saturdays on her knees.
+In her garden. This is her out there, years ago, before… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom with arthritis used to spend whole Saturdays on her knees.
+
+In her garden. This is her out there, years ago, before her arthritis got bad.
+
+Then it got worse, and so did her nights. Lying down is when her joints hurt the most, so she&#x27;d be up at 2 AM and in the recliner until morning.
+
+After enough nights like that, life gets smaller. The gardening stops. The walks stop. The visits stop.
+
+We tried pain pills, sleep aids, heating pads and a new mattress. Everyone said, &quot;That&#x27;s just part of getting older.&quot;
+
+I didn&#x27;t accept that.
+
+Then we found one thing that helped her more than anything else we&#x27;d tried.
+
+👇 Here&#x27;s what nobody told us, and what finally helped. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-snapshot.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">I want this version of Mom back</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 10 (folder ads/ad-10)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-10">Copy headline</button></h4><div class="hltxt" id="h-ad-10">I want this version of Mom back</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-10">Copy text</button></h4><div class="pt" id="t-ad-10">My mom with arthritis used to spend whole Saturdays on her knees.
+
+In her garden. This is her out there, years ago, before her arthritis got bad.
+
+Then it got worse, and so did her nights. Lying down is when her joints hurt the most, so she&#x27;d be up at 2 AM and in the recliner until morning.
+
+After enough nights like that, life gets smaller. The gardening stops. The walks stop. The visits stop.
+
+We tried pain pills, sleep aids, heating pads and a new mattress. Everyone said, &quot;That&#x27;s just part of getting older.&quot;
+
+I didn&#x27;t accept that.
+
+Then we found one thing that helped her more than anything else we&#x27;d tried.
+
+👇 Here&#x27;s what nobody told us, and what finally helped. Read it here.</div></div></div><div class="feed-row" id="ad-11"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis made her antisocial.
+Not because of one big thing. Because of a thousand bad nights.
+The pain has always… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis made her antisocial.
+
+Not because of one big thing. Because of a thousand bad nights.
+
+The pain has always kept her up at night. After enough nights in the recliner with a heating pad, she just didn&#x27;t have it in her to go out.
+
+We tried what her doctors suggested and what the drugstore sold. None of it lasted.
+
+What finally made the difference was understanding that her pain and her sleep were feeding each other, and finding one thing that helped her more than anything else.
+
+Seeing her laugh with her friends again is why I&#x27;m sharing this.
+
+👇 Here&#x27;s our story. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-friend.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom is out with her friends again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 11 (folder ads/ad-11)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-11">Copy headline</button></h4><div class="hltxt" id="h-ad-11">Mom is out with her friends again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-11">Copy text</button></h4><div class="pt" id="t-ad-11">My mom&#x27;s arthritis made her antisocial.
+
+Not because of one big thing. Because of a thousand bad nights.
+
+The pain has always kept her up at night. After enough nights in the recliner with a heating pad, she just didn&#x27;t have it in her to go out.
+
+We tried what her doctors suggested and what the drugstore sold. None of it lasted.
+
+What finally made the difference was understanding that her pain and her sleep were feeding each other, and finding one thing that helped her more than anything else.
+
+Seeing her laugh with her friends again is why I&#x27;m sharing this.
+
+👇 Here&#x27;s our story. Read it here.</div></div></div><div class="feed-row" id="ad-12"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom with arthritis lied to me every morning for years.
+I&#x27;d ask how she slept. Her answer was always the same.
+&quot;Oh, I&#x27;m… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom with arthritis lied to me every morning for years.
+
+I&#x27;d ask how she slept. Her answer was always the same.
+
+&quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+She wasn&#x27;t fine. Her arthritis kept her up most nights.
+
+Pain pills wore off by 2 AM. Sleep aids left her groggy. Heating pads and a new mattress helped a little, never enough.
+
+Then we found one gentle, natural thing that helped her more than anything else we&#x27;d tried.
+
+No new prescription.
+No stronger sleeping pill.
+
+👇 If someone you love is up every night with arthritis, read what we learned here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-wake.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">The morning Mom actually meant &quot;I&#x27;m fine&quot;</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 12 (folder ads/ad-12)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-12">Copy headline</button></h4><div class="hltxt" id="h-ad-12">The morning Mom actually meant &quot;I&#x27;m fine&quot;</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-12">Copy text</button></h4><div class="pt" id="t-ad-12">My mom with arthritis lied to me every morning for years.
+
+I&#x27;d ask how she slept. Her answer was always the same.
+
+&quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+She wasn&#x27;t fine. Her arthritis kept her up most nights.
+
+Pain pills wore off by 2 AM. Sleep aids left her groggy. Heating pads and a new mattress helped a little, never enough.
+
+Then we found one gentle, natural thing that helped her more than anything else we&#x27;d tried.
+
+No new prescription.
+No stronger sleeping pill.
+
+👇 If someone you love is up every night with arthritis, read what we learned here.</div></div></div><div class="feed-row" id="ad-13"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">The left side of this photo is what my mom&#x27;s arthritis looks like.
+Not swollen knuckles. Wide awake in the recliner at 2 AM… <button class="fb-seemore" type="button">See more</button></span><span class="full">The left side of this photo is what my mom&#x27;s arthritis looks like.
+
+Not swollen knuckles. Wide awake in the recliner at 2 AM, most nights, for years.
+The right side is what we hoped for.
+
+Bed at 10. Up at 2 when the pain woke her. The rest of the night in the recliner.
+
+💤 What most families never hear:
+The pain keeps her awake. And every night without real sleep makes the next day&#x27;s pain feel worse.
+
+📉 So the usual fixes don&#x27;t last:
+• Pain pills wear off in the middle of the night
+• Drugstore sleep aids leave her groggy and unsteady
+• Pillows and mattresses fix the bed, not the body
+
+Then we found one thing that helped her more than anything else.
+
+👇 Read the 3-minute story here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-split.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What finally helped Mom sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 13 (folder ads/ad-13)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-13">Copy headline</button></h4><div class="hltxt" id="h-ad-13">What finally helped Mom sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-13">Copy text</button></h4><div class="pt" id="t-ad-13">The left side of this photo is what my mom&#x27;s arthritis looks like.
+
+Not swollen knuckles. Wide awake in the recliner at 2 AM, most nights, for years.
+The right side is what we hoped for.
+
+Bed at 10. Up at 2 when the pain woke her. The rest of the night in the recliner.
+
+💤 What most families never hear:
+The pain keeps her awake. And every night without real sleep makes the next day&#x27;s pain feel worse.
+
+📉 So the usual fixes don&#x27;t last:
+• Pain pills wear off in the middle of the night
+• Drugstore sleep aids leave her groggy and unsteady
+• Pillows and mattresses fix the bed, not the body
+
+Then we found one thing that helped her more than anything else.
+
+👇 Read the 3-minute story here.</div></div></div><div class="feed-row" id="ad-14"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I spent years working on the wrong half of my mom&#x27;s arthritis.
+Pain pills, heating pads, a new mattress. All of it went… <button class="fb-seemore" type="button">See more</button></span><span class="full">I spent years working on the wrong half of my mom&#x27;s arthritis.
+
+Pain pills, heating pads, a new mattress. All of it went after the pain.
+
+What I didn&#x27;t see was the other half. Her arthritis kept her up at night, and every night without real sleep made the next day&#x27;s pain feel worse.
+
+Working on one half at a time never lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s the other half, and what finally helped. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v2-type.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What we tried, and what finally helped</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 14 (folder ads/ad-14)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-14">Copy headline</button></h4><div class="hltxt" id="h-ad-14">What we tried, and what finally helped</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-14">Copy text</button></h4><div class="pt" id="t-ad-14">I spent years working on the wrong half of my mom&#x27;s arthritis.
+
+Pain pills, heating pads, a new mattress. All of it went after the pain.
+
+What I didn&#x27;t see was the other half. Her arthritis kept her up at night, and every night without real sleep made the next day&#x27;s pain feel worse.
+
+Working on one half at a time never lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s the other half, and what finally helped. Read it here.</div></div></div><div class="feed-row" id="ad-15"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I tried to fix my mom&#x27;s arthritis with a casserole.
+Some weeks, it was all I knew how to do.
+Drop off dinner. Check that her… <button class="fb-seemore" type="button">See more</button></span><span class="full">I tried to fix my mom&#x27;s arthritis with a casserole.
+
+Some weeks, it was all I knew how to do.
+
+Drop off dinner. Check that her porch light was on. Ask how she was sleeping and hear, &quot;Oh, I&#x27;m fine, honey.&quot;
+
+Lying down is when her joints hurt the most, so most nights she was up by 2 AM.
+
+I couldn&#x27;t fix that with a casserole.
+
+We tried the pain pills, the drugstore sleep aids, the heating pads and the new mattress. None of it lasted.
+
+What finally made a difference was something I wish someone had told us about years ago. It helped her more than anything else we tried.
+
+👇 Here&#x27;s what I wish someone had told us years ago. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-porch.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">I couldn&#x27;t fix her nights, so I brought dinner</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 15 (folder ads/ad-15)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-15">Copy headline</button></h4><div class="hltxt" id="h-ad-15">I couldn&#x27;t fix her nights, so I brought dinner</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-15">Copy text</button></h4><div class="pt" id="t-ad-15">I tried to fix my mom&#x27;s arthritis with a casserole.
+
+Some weeks, it was all I knew how to do.
+
+Drop off dinner. Check that her porch light was on. Ask how she was sleeping and hear, &quot;Oh, I&#x27;m fine, honey.&quot;
+
+Lying down is when her joints hurt the most, so most nights she was up by 2 AM.
+
+I couldn&#x27;t fix that with a casserole.
+
+We tried the pain pills, the drugstore sleep aids, the heating pads and the new mattress. None of it lasted.
+
+What finally made a difference was something I wish someone had told us about years ago. It helped her more than anything else we tried.
+
+👇 Here&#x27;s what I wish someone had told us years ago. Read it here.</div></div></div><div class="feed-row" id="ad-16"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I used to check on my mom&#x27;s arthritis from the street.
+I&#x27;d drive past her house late at night, and one light was almost… <button class="fb-seemore" type="button">See more</button></span><span class="full">I used to check on my mom&#x27;s arthritis from the street.
+
+I&#x27;d drive past her house late at night, and one light was almost always still on.
+
+Her arthritis has kept her up for as long as I can remember. Bed at 10, awake at 2, then the recliner with a heating pad until morning.
+
+If you&#x27;ve ever sat in your car outside a parent&#x27;s house wondering if they&#x27;re okay, you know.
+
+Pain pills didn&#x27;t last the night. Sleep aids left her foggy and unsteady. Pillows and a new mattress barely helped.
+
+What nobody told us: her pain and her sleep were feeding each other.
+
+Once we understood that, we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what changed. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-car.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">The one light still on at 2 AM</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 16 (folder ads/ad-16)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-16">Copy headline</button></h4><div class="hltxt" id="h-ad-16">The one light still on at 2 AM</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-16">Copy text</button></h4><div class="pt" id="t-ad-16">I used to check on my mom&#x27;s arthritis from the street.
+
+I&#x27;d drive past her house late at night, and one light was almost always still on.
+
+Her arthritis has kept her up for as long as I can remember. Bed at 10, awake at 2, then the recliner with a heating pad until morning.
+
+If you&#x27;ve ever sat in your car outside a parent&#x27;s house wondering if they&#x27;re okay, you know.
+
+Pain pills didn&#x27;t last the night. Sleep aids left her foggy and unsteady. Pillows and a new mattress barely helped.
+
+What nobody told us: her pain and her sleep were feeding each other.
+
+Once we understood that, we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what changed. Read it here.</div></div></div><div class="feed-row" id="ad-17"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Arthritis turned my mom into a sunrise watcher.
+Not because she&#x27;s an early riser. Because she was never really asleep.
+Her… <button class="fb-seemore" type="button">See more</button></span><span class="full">Arthritis turned my mom into a sunrise watcher.
+
+Not because she&#x27;s an early riser. Because she was never really asleep.
+
+Her hips, her hands, her knees. Every time she rolled over, the pain woke her.
+
+She&#x27;d make tea at 4 AM and watch the sky get light over the backyards.
+
+We tried what we were told. Pain pills before bed. Drugstore sleep aids. Heating pads. A new mattress.
+
+A little better. Never enough.
+
+Then we found one gentle thing that helped her more than anything else.
+
+👇 Here&#x27;s what we tried, and what finally helped. Read it before her next sunrise. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-sunrise.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">She saw too many sunrises like this</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 17 (folder ads/ad-17)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-17">Copy headline</button></h4><div class="hltxt" id="h-ad-17">She saw too many sunrises like this</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-17">Copy text</button></h4><div class="pt" id="t-ad-17">Arthritis turned my mom into a sunrise watcher.
+
+Not because she&#x27;s an early riser. Because she was never really asleep.
+
+Her hips, her hands, her knees. Every time she rolled over, the pain woke her.
+
+She&#x27;d make tea at 4 AM and watch the sky get light over the backyards.
+
+We tried what we were told. Pain pills before bed. Drugstore sleep aids. Heating pads. A new mattress.
+
+A little better. Never enough.
+
+Then we found one gentle thing that helped her more than anything else.
+
+👇 Here&#x27;s what we tried, and what finally helped. Read it before her next sunrise.</div></div></div><div class="feed-row" id="ad-18"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis ended her garden from her bedroom.
+These were her garden beds.
+She used to spend every spring out here… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis ended her garden from her bedroom.
+
+These were her garden beds.
+
+She used to spend every spring out here. Then, little by little, she stopped.
+
+It wasn&#x27;t just her hands and knees. It was the nights. After years of being woken up by the pain, she was tired all day, and she just didn&#x27;t have it in her anymore.
+
+Life gets smaller that way. The gardening stops. The walks stop. The visits stop.
+
+We tried pain pills, sleep aids, heating pads and a new mattress. Everyone told us it was &quot;just part of getting older.&quot;
+
+I didn&#x27;t accept that.
+
+One thing finally helped her more than anything else.
+
+👇 Here&#x27;s what we learned. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-beds.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom stopped gardening. This is why.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 18 (folder ads/ad-18)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-18">Copy headline</button></h4><div class="hltxt" id="h-ad-18">Mom stopped gardening. This is why.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-18">Copy text</button></h4><div class="pt" id="t-ad-18">My mom&#x27;s arthritis ended her garden from her bedroom.
+
+These were her garden beds.
+
+She used to spend every spring out here. Then, little by little, she stopped.
+
+It wasn&#x27;t just her hands and knees. It was the nights. After years of being woken up by the pain, she was tired all day, and she just didn&#x27;t have it in her anymore.
+
+Life gets smaller that way. The gardening stops. The walks stop. The visits stop.
+
+We tried pain pills, sleep aids, heating pads and a new mattress. Everyone told us it was &quot;just part of getting older.&quot;
+
+I didn&#x27;t accept that.
+
+One thing finally helped her more than anything else.
+
+👇 Here&#x27;s what we learned. Read it here.</div></div></div><div class="feed-row" id="ad-19"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom with arthritis spent hours in bed and was still too worn out for our walks.
+Hours in bed, but hardly any of it… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom with arthritis spent hours in bed and was still too worn out for our walks.
+
+Hours in bed, but hardly any of it asleep. Her arthritis woke her up most nights, and after enough of them, she was too worn out to do much of anything.
+
+We tried everything we were told to try. None of it lasted.
+
+The thing that finally helped her was something different, and it helped her more than anything else.
+
+Now we go again, my mom and me.
+
+👇 If your parent is tired all the time and calls it &quot;just getting older,&quot; read this. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-walk.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">We go for walks again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 19 (folder ads/ad-19)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-19">Copy headline</button></h4><div class="hltxt" id="h-ad-19">We go for walks again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-19">Copy text</button></h4><div class="pt" id="t-ad-19">My mom with arthritis spent hours in bed and was still too worn out for our walks.
+
+Hours in bed, but hardly any of it asleep. Her arthritis woke her up most nights, and after enough of them, she was too worn out to do much of anything.
+
+We tried everything we were told to try. None of it lasted.
+
+The thing that finally helped her was something different, and it helped her more than anything else.
+
+Now we go again, my mom and me.
+
+👇 If your parent is tired all the time and calls it &quot;just getting older,&quot; read this.</div></div></div><div class="feed-row" id="ad-20"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">At my mom&#x27;s arthritis appointments, I kept hearing that her bad sleep was normal.
+&quot;Trouble sleeping is just part of getting… <button class="fb-seemore" type="button">See more</button></span><span class="full">At my mom&#x27;s arthritis appointments, I kept hearing that her bad sleep was normal.
+
+&quot;Trouble sleeping is just part of getting older.&quot;
+
+The pain has always kept her up at night. Pain pills wore off around 2 AM. Drugstore sleep aids left her groggy and unsteady the next morning, which scared me more than anything.
+
+What nobody explained to us is that pain and sleep feed each other. The pain keeps her awake, and the lost sleep makes the pain feel worse.
+
+That&#x27;s why fixing one at a time never lasted.
+
+We found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what nobody explained at those appointments. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-ride.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Another appointment, another &quot;just getting older&quot;</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 20 (folder ads/ad-20)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-20">Copy headline</button></h4><div class="hltxt" id="h-ad-20">Another appointment, another &quot;just getting older&quot;</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-20">Copy text</button></h4><div class="pt" id="t-ad-20">At my mom&#x27;s arthritis appointments, I kept hearing that her bad sleep was normal.
+
+&quot;Trouble sleeping is just part of getting older.&quot;
+
+The pain has always kept her up at night. Pain pills wore off around 2 AM. Drugstore sleep aids left her groggy and unsteady the next morning, which scared me more than anything.
+
+What nobody explained to us is that pain and sleep feed each other. The pain keeps her awake, and the lost sleep makes the pain feel worse.
+
+That&#x27;s why fixing one at a time never lasted.
+
+We found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what nobody explained at those appointments. Read it here.</div></div></div><div class="feed-row" id="ad-21"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">When I stayed over at my mom&#x27;s, her arthritis kept leaving the lights on.
+Her door open. Her lamp on. Her slippers in the… <button class="fb-seemore" type="button">See more</button></span><span class="full">When I stayed over at my mom&#x27;s, her arthritis kept leaving the lights on.
+
+Her door open. Her lamp on. Her slippers in the hall because she&#x27;d already been up once.
+
+Lying down is when it hurts the most, and it&#x27;s been that way as long as I can remember.
+
+We tried pain pills, sleep aids, heating pads, extra pillows, a new mattress. A little better, never enough.
+
+Then we found one thing that helped her more than anything else.
+
+It wasn&#x27;t another prescription.
+
+👇 See what finally helped. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-hallway.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What I&#x27;d see at Mom&#x27;s house at 2 AM</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 21 (folder ads/ad-21)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-21">Copy headline</button></h4><div class="hltxt" id="h-ad-21">What I&#x27;d see at Mom&#x27;s house at 2 AM</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-21">Copy text</button></h4><div class="pt" id="t-ad-21">When I stayed over at my mom&#x27;s, her arthritis kept leaving the lights on.
+
+Her door open. Her lamp on. Her slippers in the hall because she&#x27;d already been up once.
+
+Lying down is when it hurts the most, and it&#x27;s been that way as long as I can remember.
+
+We tried pain pills, sleep aids, heating pads, extra pillows, a new mattress. A little better, never enough.
+
+Then we found one thing that helped her more than anything else.
+
+It wasn&#x27;t another prescription.
+
+👇 See what finally helped. Read it here.</div></div></div><div class="feed-row" id="ad-22"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis drinks tea at 2 AM.
+One teacup. One light on over the stove. A cardigan on the chair. That&#x27;s how I knew… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis drinks tea at 2 AM.
+
+One teacup. One light on over the stove. A cardigan on the chair. That&#x27;s how I knew she&#x27;d been up again.
+
+It always hurt most at night. So she&#x27;d get up, make tea, and wait for the pain to ease.
+
+It rarely did.
+
+We tried the pills, the sleep aids, the heating pads. What we didn&#x27;t know is that her pain and her sleep were stuck in a loop, and each of those only went after half of it.
+
+One thing finally helped her more than anything else.
+
+👇 Here&#x27;s how we broke the loop. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-kitchen2am.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Tea at 2 AM, again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 22 (folder ads/ad-22)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-22">Copy headline</button></h4><div class="hltxt" id="h-ad-22">Tea at 2 AM, again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-22">Copy text</button></h4><div class="pt" id="t-ad-22">My mom&#x27;s arthritis drinks tea at 2 AM.
+
+One teacup. One light on over the stove. A cardigan on the chair. That&#x27;s how I knew she&#x27;d been up again.
+
+It always hurt most at night. So she&#x27;d get up, make tea, and wait for the pain to ease.
+
+It rarely did.
+
+We tried the pills, the sleep aids, the heating pads. What we didn&#x27;t know is that her pain and her sleep were stuck in a loop, and each of those only went after half of it.
+
+One thing finally helped her more than anything else.
+
+👇 Here&#x27;s how we broke the loop. Read it here.</div></div></div><div class="feed-row" id="ad-23"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis almost killed her African violets.
+It kept her up so many nights that she stopped caring for them.
+This… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis almost killed her African violets.
+
+It kept her up so many nights that she stopped caring for them.
+
+This week she&#x27;s fussing over them again. That might sound small. It isn&#x27;t.
+
+After enough nights up at 2 AM, she&#x27;d stopped doing all the little things she loves.
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. None of it lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we tried, why it didn&#x27;t last, and what finally helped. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-violets.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom&#x27;s back to her violets</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 23 (folder ads/ad-23)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-23">Copy headline</button></h4><div class="hltxt" id="h-ad-23">Mom&#x27;s back to her violets</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-23">Copy text</button></h4><div class="pt" id="t-ad-23">My mom&#x27;s arthritis almost killed her African violets.
+
+It kept her up so many nights that she stopped caring for them.
+
+This week she&#x27;s fussing over them again. That might sound small. It isn&#x27;t.
+
+After enough nights up at 2 AM, she&#x27;d stopped doing all the little things she loves.
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. None of it lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we tried, why it didn&#x27;t last, and what finally helped. Read it here.</div></div></div><div class="feed-row" id="ad-24"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis grounded her like a teenager.
+For years it kept her up at night, and she stopped going out.
+After enough… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis grounded her like a teenager.
+
+For years it kept her up at night, and she stopped going out.
+
+After enough nights like that, she just didn&#x27;t have the energy.
+
+We tried what her doctors suggested and what the drugstore sold. A little better, never enough.
+
+What helped her most was understanding the real problem, and finding the one thing that helped her more than anything else.
+
+This is her heading out to see her friends again.
+
+👇 I&#x27;m sharing it in case it helps your mom too. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-driveway.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">She&#x27;s going out again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 24 (folder ads/ad-24)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-24">Copy headline</button></h4><div class="hltxt" id="h-ad-24">She&#x27;s going out again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-24">Copy text</button></h4><div class="pt" id="t-ad-24">My mom&#x27;s arthritis grounded her like a teenager.
+
+For years it kept her up at night, and she stopped going out.
+
+After enough nights like that, she just didn&#x27;t have the energy.
+
+We tried what her doctors suggested and what the drugstore sold. A little better, never enough.
+
+What helped her most was understanding the real problem, and finding the one thing that helped her more than anything else.
+
+This is her heading out to see her friends again.
+
+👇 I&#x27;m sharing it in case it helps your mom too. Read it here.</div></div></div><div class="feed-row" id="ad-25"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">For years we treated my mom&#x27;s arthritis and her sleep like strangers.
+I spent a lot of time in waiting rooms with her, for… <button class="fb-seemore" type="button">See more</button></span><span class="full">For years we treated my mom&#x27;s arthritis and her sleep like strangers.
+
+I spent a lot of time in waiting rooms with her, for one and then the other.
+
+And nobody ever told us the one thing that changed how we saw it: her pain and her sleep were feeding each other.
+
+The pain keeps her awake. Every night without real sleep makes the next day&#x27;s pain feel worse.
+
+Pain pills went after the pain. Sleep aids went after the sleep. Neither lasted.
+
+Once we understood the loop, we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we learned. Take three minutes. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-waiting.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What nobody told us at her appointments</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 25 (folder ads/ad-25)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-25">Copy headline</button></h4><div class="hltxt" id="h-ad-25">What nobody told us at her appointments</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-25">Copy text</button></h4><div class="pt" id="t-ad-25">For years we treated my mom&#x27;s arthritis and her sleep like strangers.
+
+I spent a lot of time in waiting rooms with her, for one and then the other.
+
+And nobody ever told us the one thing that changed how we saw it: her pain and her sleep were feeding each other.
+
+The pain keeps her awake. Every night without real sleep makes the next day&#x27;s pain feel worse.
+
+Pain pills went after the pain. Sleep aids went after the sleep. Neither lasted.
+
+Once we understood the loop, we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we learned. Take three minutes.</div></div></div><div class="feed-row" id="ad-26"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis stole her laugh.
+This is the version of her I missed: cooking, teasing me, laughing.
+For years, her… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis stole her laugh.
+
+This is the version of her I missed: cooking, teasing me, laughing.
+
+For years, her arthritis kept her up at night, and the tiredness took the laugh out of her. She got quieter. She did less.
+
+When I&#x27;d ask, it was always, &quot;Oh, I&#x27;m fine, honey.&quot;
+
+We tried the usual things. None of them lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 If you&#x27;re watching a parent get quieter every year, read our story here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-cook.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom&#x27;s laughing in her kitchen again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 26 (folder ads/ad-26)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-26">Copy headline</button></h4><div class="hltxt" id="h-ad-26">Mom&#x27;s laughing in her kitchen again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-26">Copy text</button></h4><div class="pt" id="t-ad-26">My mom&#x27;s arthritis stole her laugh.
+
+This is the version of her I missed: cooking, teasing me, laughing.
+
+For years, her arthritis kept her up at night, and the tiredness took the laugh out of her. She got quieter. She did less.
+
+When I&#x27;d ask, it was always, &quot;Oh, I&#x27;m fine, honey.&quot;
+
+We tried the usual things. None of them lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 If you&#x27;re watching a parent get quieter every year, read our story here.</div></div></div><div class="feed-row" id="ad-27"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">The birds noticed my mom&#x27;s arthritis before I did.
+It kept her up at night, and she&#x27;d start every day stiff, sore and… <button class="fb-seemore" type="button">See more</button></span><span class="full">The birds noticed my mom&#x27;s arthritis before I did.
+
+It kept her up at night, and she&#x27;d start every day stiff, sore and exhausted. Some mornings she didn&#x27;t make it out to the feeder at all.
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. Everyone told us it was just part of getting older.
+
+Then one thing finally helped her more than anything else.
+
+Now there are fresh footprints to the bird feeder. That&#x27;s my mom, up and out first thing.
+
+👇 Here&#x27;s what we tried, and what finally helped. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-birdpath.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom&#x27;s out feeding the birds again</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 27 (folder ads/ad-27)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-27">Copy headline</button></h4><div class="hltxt" id="h-ad-27">Mom&#x27;s out feeding the birds again</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-27">Copy text</button></h4><div class="pt" id="t-ad-27">The birds noticed my mom&#x27;s arthritis before I did.
+
+It kept her up at night, and she&#x27;d start every day stiff, sore and exhausted. Some mornings she didn&#x27;t make it out to the feeder at all.
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. Everyone told us it was just part of getting older.
+
+Then one thing finally helped her more than anything else.
+
+Now there are fresh footprints to the bird feeder. That&#x27;s my mom, up and out first thing.
+
+👇 Here&#x27;s what we tried, and what finally helped. Read it here.</div></div></div><div class="feed-row" id="ad-28"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom&#x27;s arthritis keeps a 2 AM appointment.
+The hallway light is on again.
+Bed at 10. Up at 2. The rest of the night in the… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom&#x27;s arthritis keeps a 2 AM appointment.
+
+The hallway light is on again.
+
+Bed at 10. Up at 2. The rest of the night in the recliner with a heating pad.
+
+In the morning: &quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. None of it lasted.
+
+Then we found one gentle, natural thing that helped her more than anything else.
+
+No new prescription. No stronger sleeping pill.
+
+👇 Here&#x27;s the whole story. Read it tonight. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-doorway.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Mom&#x27;s arthritis never let her sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 28 (folder ads/ad-28)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-28">Copy headline</button></h4><div class="hltxt" id="h-ad-28">Mom&#x27;s arthritis never let her sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-28">Copy text</button></h4><div class="pt" id="t-ad-28">My mom&#x27;s arthritis keeps a 2 AM appointment.
+
+The hallway light is on again.
+
+Bed at 10. Up at 2. The rest of the night in the recliner with a heating pad.
+
+In the morning: &quot;Oh, I&#x27;m fine, honey. Just a long night.&quot;
+
+We tried pain pills, drugstore sleep aids, heating pads and a new mattress. None of it lasted.
+
+Then we found one gentle, natural thing that helped her more than anything else.
+
+No new prescription. No stronger sleeping pill.
+
+👇 Here&#x27;s the whole story. Read it tonight.</div></div></div><div class="feed-row" id="ad-29"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My mom has arthritis, and I was thrilled to catch her napping.
+For years her arthritis kept her up at night. I didn&#x27;t think… <button class="fb-seemore" type="button">See more</button></span><span class="full">My mom has arthritis, and I was thrilled to catch her napping.
+
+For years her arthritis kept her up at night. I didn&#x27;t think I&#x27;d see her this relaxed again.
+
+Sleep aids knocked her out, then left her groggy and unsteady. Pain pills wore off by 2 AM.
+
+What we were missing wasn&#x27;t a stronger pill. It was understanding why her body couldn&#x27;t settle at night.
+
+Once we did, we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we learned. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-nap.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Rest that doesn&#x27;t come from a pill</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 29 (folder ads/ad-29)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-29">Copy headline</button></h4><div class="hltxt" id="h-ad-29">Rest that doesn&#x27;t come from a pill</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-29">Copy text</button></h4><div class="pt" id="t-ad-29">My mom has arthritis, and I was thrilled to catch her napping.
+
+For years her arthritis kept her up at night. I didn&#x27;t think I&#x27;d see her this relaxed again.
+
+Sleep aids knocked her out, then left her groggy and unsteady. Pain pills wore off by 2 AM.
+
+What we were missing wasn&#x27;t a stronger pill. It was understanding why her body couldn&#x27;t settle at night.
+
+Once we did, we found one thing that helped her more than anything else.
+
+👇 Here&#x27;s what we learned. Read it here.</div></div></div><div class="feed-row" id="ad-30"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">If your mom has arthritis, stop asking how her joints are. Ask how she slept.
+I&#x27;ve been where you are.
+Calling in the… <button class="fb-seemore" type="button">See more</button></span><span class="full">If your mom has arthritis, stop asking how her joints are. Ask how she slept.
+
+I&#x27;ve been where you are.
+
+Calling in the morning. Hearing &quot;I&#x27;m fine, honey.&quot; Knowing she isn&#x27;t.
+
+My mom has always had trouble sleeping because of her arthritis. The pain kept her up, and every bad night made the next day&#x27;s pain worse. We tried everything we were told to try, and none of it lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 I wrote down everything: what we tried, why none of it lasted, and what nobody told us. Read it here. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/v3-nightstand.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">For anyone whose mom is up every night</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 30 (folder ads/ad-30)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-30">Copy headline</button></h4><div class="hltxt" id="h-ad-30">For anyone whose mom is up every night</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-30">Copy text</button></h4><div class="pt" id="t-ad-30">If your mom has arthritis, stop asking how her joints are. Ask how she slept.
+
+I&#x27;ve been where you are.
+
+Calling in the morning. Hearing &quot;I&#x27;m fine, honey.&quot; Knowing she isn&#x27;t.
+
+My mom has always had trouble sleeping because of her arthritis. The pain kept her up, and every bad night made the next day&#x27;s pain worse. We tried everything we were told to try, and none of it lasted.
+
+Then we found one thing that helped her more than anything else.
+
+👇 I wrote down everything: what we tried, why none of it lasted, and what nobody told us. Read it here.</div></div></div></div>
+
+<div class="section-header">Your path from here to live ads</div>
+<div class="box white"><ol class="steps">
+<li><b>Download the package.</b> <a class="btn sm" href="mom-sleep-funnel-ghl.zip" download>DOWNLOAD THE ZIP</a><br><span class="done">Done when: you've unzipped it and opened START-HERE.html.</span></li>
+<li><b>Build the 2 pages in GoHighLevel.</b> Paste each page, upload the images, swap the image links (Part 1 of START-HERE).<br><span class="done">Done when: both pages are live and you've written down your page-1 URL.</span></li>
+<li><b>Check the buy button.</b> It's already pointed at your cart: 2 jars of Sleepy Night CBN Gummies with BOGOFAM applied, the same as your adult sleep funnel.<br><span class="done">Done when: tapping it on your phone shows 2 jars at the BOGO price.</span></li>
+<li><b>Build the 30 ads.</b> One ad set, 30 single-image ads, each with its own text and headline (Part 2 of START-HERE).<br><span class="done">Done when: all 30 are built and approved in Ads Manager.</span></li>
+</ol></div>
+<p class="small">Built by The Prompted</p>
+</div><script>
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('.fb-seemore');
+  if(b){b.closest('.fb-body').classList.toggle('open');return;}
+  var c=ev.target.closest('.cbtn');
+  if(c){var t=document.getElementById(c.dataset.src).innerText;
+    var done=function(){var o=c.textContent;c.textContent='Copied';setTimeout(function(){c.textContent=o},1400)};
+    var old=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();done()};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,old)}else{old()}}
+});
+</script></body></html>
