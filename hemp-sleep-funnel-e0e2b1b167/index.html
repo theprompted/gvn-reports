@@ -1,0 +1,703 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Hemp Restrictions Sleep Funnel</title><style>/* PromptedOS design system (matches the GVN pages on gvn-reports): light page, 2px black borders, offset shadows, monospace headers, teal accent. Single light look by design. */
+:root{
+  --bg-page:#F8F8F7; --bg-white:#ffffff; --bg-yellow:#FFFDE7; --bg-blue:#EBF9FF; --bg-green:#E8F5E9;
+  --accent-teal:#53DBC9; --text-black:#000000; --text-dark:#1a1a1a; --text-gray:#4a4a4a; --text-muted:#6b6b6b;
+  --shadow-lg:-0.31rem 0.31rem 0 0 #383838; --shadow-sm:-0.19rem 0.19rem 0 0 #383838; --border:2px solid #000;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--text-dark);background:var(--bg-page)}
+.container{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 3rem}
+h1,h2,h3{font-family:var(--mono);font-weight:700;color:var(--text-black)}
+h1{font-size:1.9rem;line-height:1.2;text-wrap:balance}
+h2{font-size:1.2rem}
+.header-card{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.5rem;margin-bottom:1.5rem}
+.header-card p{color:var(--text-gray);margin-top:.75rem;max-width:68ch}
+.tag{display:inline-block;background:var(--accent-teal);border:var(--border);padding:.25rem .75rem;font-family:var(--mono);font-size:.7rem;font-weight:700;margin-bottom:.75rem}
+.box{border:var(--border);box-shadow:var(--shadow-sm);padding:1rem 1.25rem;margin-bottom:1.25rem}
+.box.yellow{background:var(--bg-yellow)} .box.blue{background:var(--bg-blue)} .box.white{background:var(--bg-white)}
+.box h2{font-size:1rem;margin-bottom:.4rem}
+.box p{margin-top:.5rem;max-width:72ch}
+.section-header{background:#000;color:var(--accent-teal);padding:.6rem 1rem;margin:2.25rem 0 1rem;font-family:var(--mono);font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;box-shadow:var(--shadow-sm)}
+.sub{color:var(--text-gray);margin:-.25rem 0 1rem;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.vcard{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0}
+.vcard video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-bottom:var(--border)}
+.vbody{padding:.7rem .85rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+.brand{font-family:var(--mono);font-weight:700;font-size:.9rem}
+.vmeta{font-family:var(--mono);font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.why{font-size:.85rem;color:var(--text-gray)}
+.steps{padding-left:1.25rem;display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:.75rem}
+.app{background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-sm);padding:.9rem 1rem}
+.app b{font-family:var(--mono)}
+.app .pill{display:inline-block;background:var(--accent-teal);border:1.5px solid #000;font-family:var(--mono);font-size:.62rem;font-weight:700;padding:.1rem .45rem;margin-left:.35rem;vertical-align:2px}
+.app p{font-size:.9rem;color:var(--text-gray);margin-top:.3rem}
+.small{font-size:.85rem;color:var(--text-muted);margin-top:.6rem}
+.btn{font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--accent-teal);color:#000;border:var(--border);box-shadow:var(--shadow-sm);padding:.55rem 1rem;cursor:pointer}
+.btn:active{transform:translate(-2px,2px);box-shadow:-.1rem .1rem 0 0 #383838}
+.btn.sm{font-size:.72rem;padding:.3rem .65rem}
+.toast{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#2a9d8f}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.jump a{font-family:var(--mono);font-size:.75rem;font-weight:700;color:#000;text-decoration:none;background:var(--bg-white);border:var(--border);padding:.25rem .6rem}
+.shot{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start;background:var(--bg-white);border:var(--border);box-shadow:var(--shadow-lg);padding:1.25rem;margin-bottom:1.75rem}
+.phone{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));width:100%;max-width:260px;aspect-ratio:9/16;border:var(--border);box-shadow:var(--shadow-sm);overflow:hidden;background:#111}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.script{min-width:0}
+.num{font-family:var(--mono);font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.head{font-family:var(--mono);font-weight:700;font-size:1.1rem;line-height:1.35;margin:.25rem 0 .6rem;color:#000}
+.meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:.5rem;font-size:.85rem;color:var(--text-muted)}
+.beat h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-gray);margin:1.1rem 0 .35rem;padding-top:.6rem;border-top:1px dashed #bbb}
+.beat p{font-size:1.05rem;line-height:1.65;margin-bottom:.7rem;max-width:64ch}
+#out{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid var(--accent-teal);outline-offset:2px}
+@media (max-width:700px){
+  h1{font-size:1.5rem}
+  .shot{grid-template-columns:1fr}
+  .phone{position:static;max-width:220px;margin:0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem}
+}
+
+
+.adc{margin:0;background:#fff;border:var(--border);box-shadow:var(--shadow-sm)} .adc img{display:block;width:100%;border-bottom:var(--border)}
+.adc figcaption{font-family:var(--mono);font-size:.72rem;padding:.3rem .55rem;color:var(--text-muted)}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.pages a{display:block;background:#fff;border:var(--border);box-shadow:var(--shadow-sm);padding:1rem;color:#000;text-decoration:none}
+.pages a b{font-family:var(--mono);display:block} .pages a span{color:var(--text-gray);font-size:.9rem}
+a.btn{display:inline-block;text-decoration:none} .steps li{margin-bottom:.35rem} .done{color:var(--text-gray);font-size:.92rem}
+.feed{display:grid;gap:26px;max-width:1000px;margin:0 auto}
+.feed-row{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:900px){.feed-row{grid-template-columns:500px 1fr}}
+.fb-post{background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.4;color:#050505;border:1px solid #dadde1;border-radius:8px;overflow:hidden;max-width:500px;width:100%;position:relative}
+.fb-header{display:flex;align-items:center;padding:12px 12px 8px}
+.fb-avatar{width:40px;height:40px;border-radius:50%;border:1px solid #dadde1;flex-shrink:0;background:#fff;object-fit:cover}
+.fb-meta{margin-left:8px;flex:1}
+.fb-page-name{font-size:15px;font-weight:600;line-height:1.2}
+.sponsored{font-size:13px;color:#65676b}
+.fb-more{color:#65676b;padding:0 4px;font-size:18px;letter-spacing:1px}
+.fb-body{padding:0 12px 10px;font-size:15px;white-space:pre-line;word-wrap:break-word}
+.fb-body .full{display:none} .fb-body.open .full{display:inline} .fb-body.open .prev{display:none}
+.fb-seemore{background:none;border:0;padding:0;font:600 15px -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#65676b;cursor:pointer}
+.fb-image{width:100%;display:block;background:#000;aspect-ratio:1/1;object-fit:cover}
+.fb-link-card{background:#f0f2f5;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fb-link-info{flex:1;min-width:0}
+.fb-link-domain{font-size:12px;color:#65676b;text-transform:uppercase;letter-spacing:.2px}
+.fb-link-headline{font-size:16px;font-weight:600;line-height:1.25;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fb-cta{background:#e4e6eb;color:#050505;border:none;padding:8px 12px;border-radius:6px;font-size:15px;font-weight:600;white-space:nowrap}
+.fb-actions{display:flex;border-top:1px solid #dadde1;margin:0 12px;padding:4px 0}
+.fb-action{flex:1;padding:6px;text-align:center;color:#65676b;font-size:15px;font-weight:600}
+.fb-id{position:absolute;top:10px;right:44px;background:#d62d20;color:#fff;font-weight:800;font-size:18px;padding:3px 10px;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.copyblk{background:#fff;border:1px solid #dadde1;border-radius:8px;padding:12px 14px;font:15px/1.5 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#1a1a1a}
+.copyblk h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#65676b;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copyblk .cbtn{font:600 13px -apple-system,Helvetica,Arial,sans-serif;background:#1877f2;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;text-transform:none;letter-spacing:0}
+.copyblk .hltxt{font-weight:700;margin-bottom:12px}
+.copyblk .pt{white-space:pre-line;max-height:240px;overflow-y:auto;border-top:1px solid #eee;padding-top:8px}
+.copyblk details summary{cursor:pointer;color:#1877f2;font-weight:600}
+</style></head>
+<body><div class="container">
+<div class="header-card"><span class="tag">GREEN VALLEY NUTRITION</span>
+<h1 style="margin-top:.75rem">Hemp Restrictions Sleep Funnel</h1>
+<p>The opportunity you spotted, as a funnel. It's for adults who took a hemp gummy every night to sleep, lost it on December 11, and are thinking about going back to sleeping pills. Same skeleton and about the same length as your adult sleep funnel, rewritten for someone who already found something that worked and lost it.</p>
+<p>It makes the case for why they may not need the THC, or the same dose they were on. The rough first week without it is the body adjusting, and the CBN gummies support the same system without the high. The reviews on page 2 are all from your CBN gummies, including people who picked them because they have zero THC.</p>
+<p>It sells Sleepy Night CBN Gummies, buy one get one, with BOGOFAM, the same offer and cart as the adult sleep funnel.</p></div>
+
+<div class="section-header">Read the funnel</div>
+<div class="pages"><a href="page-1/"><b>Page 1 →</b><span>Why the first nights are so rough, and why they may not need what they lost. No product, THC, CBD or CBN on this page.</span></a>
+<a href="page-2/"><b>Page 2 →</b><span>What to take instead, what to expect week by week, questions about switching, and the BOGO offer.</span></a></div>
+
+<div class="section-header">The 20 ads</div>
+<p class="sub">Each one borrows the idea of a long-running health ad (80 to 200 days), rebuilt as a moment in the life of someone who just lost their sleep gummy. They're made to look like real phone photos. Every ad has its own text and headline, and each one mentions the hemp restrictions and December 11 so the right people know it's for them. None of them show your jar or say THC, CBD or CBN. Each ad is shown as it will look in the feed; tap "See more" to open the text. The copy buttons beside it copy the headline and text exactly as they go into Ads Manager.</p>
+<div class="feed"><div class="feed-row" id="ad-01"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">On December 11, my sleep got pulled off the shelf.
+It came in a gummy. I took one every night, and it was the first thing in… <button class="fb-seemore" type="button">See more</button></span><span class="full">On December 11, my sleep got pulled off the shelf.
+
+It came in a gummy. I took one every night, and it was the first thing in years that kept me asleep until morning. Then the new hemp restrictions took effect, and my store stopped carrying it.
+
+I cut the last few in half to make the jar last.
+
+Then I was up at 2 AM again, looking at the old sleeping pills and trying to remember why I quit them. (The fog. I was no good until lunch.)
+
+I almost went back anyway. A few awful nights had me convinced I couldn&#x27;t sleep without that gummy.
+
+Then I read what a doctor said about those first nights without it: &quot;The first week is usually the worst, and sleep generally improves in the second.&quot;
+
+So the bad nights didn&#x27;t prove I needed it. And I may never have needed something that strong in the first place.
+
+👇 If you lost yours too, read this before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H01.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Lost Your Sleep Gummy to the Hemp Restrictions?</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 01 (folder ads/ad-01)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-01">Copy headline</button></h4><div class="hltxt" id="h-ad-01">Lost Your Sleep Gummy to the Hemp Restrictions?</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-01">Copy text</button></h4><div class="pt" id="t-ad-01">On December 11, my sleep got pulled off the shelf.
+
+It came in a gummy. I took one every night, and it was the first thing in years that kept me asleep until morning. Then the new hemp restrictions took effect, and my store stopped carrying it.
+
+I cut the last few in half to make the jar last.
+
+Then I was up at 2 AM again, looking at the old sleeping pills and trying to remember why I quit them. (The fog. I was no good until lunch.)
+
+I almost went back anyway. A few awful nights had me convinced I couldn&#x27;t sleep without that gummy.
+
+Then I read what a doctor said about those first nights without it: &quot;The first week is usually the worst, and sleep generally improves in the second.&quot;
+
+So the bad nights didn&#x27;t prove I needed it. And I may never have needed something that strong in the first place.
+
+👇 If you lost yours too, read this before you go back to the pills.</div></div></div><div class="feed-row" id="ad-02"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My worst week of sleep in years turned out to be good news.
+It started December 11, when the new hemp restrictions took… <button class="fb-seemore" type="button">See more</button></span><span class="full">My worst week of sleep in years turned out to be good news.
+
+It started December 11, when the new hemp restrictions took effect and the gummy I took every night disappeared from the store.
+
+The first night I got maybe three hours. The second was worse, with dreams so strange I didn&#x27;t want to fall back asleep.
+
+I started writing it down on a notepad every morning. I wanted something to show my doctor, so I could get my old sleeping pills back.
+
+Then I read what a physician wrote in Forbes about people who stop taking those gummies: &quot;The first week is usually the worst, and sleep generally improves in the second.&quot;
+
+So I went back and looked at my notepad. The worst nights were all at the beginning, and the hours had started to climb.
+
+I&#x27;d been keeping proof that I needed the pills. It turned out to be proof that my body was adjusting.
+
+I still want better sleep than I had before I ever found that gummy. That&#x27;s a different problem, and it&#x27;s the one I should have been working on.
+
+👇 If you&#x27;re in that first week right now, read this before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H02.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">The First Week Without Your Sleep Gummy Is Usually the Worst</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 02 (folder ads/ad-02)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-02">Copy headline</button></h4><div class="hltxt" id="h-ad-02">The First Week Without Your Sleep Gummy Is Usually the Worst</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-02">Copy text</button></h4><div class="pt" id="t-ad-02">My worst week of sleep in years turned out to be good news.
+
+It started December 11, when the new hemp restrictions took effect and the gummy I took every night disappeared from the store.
+
+The first night I got maybe three hours. The second was worse, with dreams so strange I didn&#x27;t want to fall back asleep.
+
+I started writing it down on a notepad every morning. I wanted something to show my doctor, so I could get my old sleeping pills back.
+
+Then I read what a physician wrote in Forbes about people who stop taking those gummies: &quot;The first week is usually the worst, and sleep generally improves in the second.&quot;
+
+So I went back and looked at my notepad. The worst nights were all at the beginning, and the hours had started to climb.
+
+I&#x27;d been keeping proof that I needed the pills. It turned out to be proof that my body was adjusting.
+
+I still want better sleep than I had before I ever found that gummy. That&#x27;s a different problem, and it&#x27;s the one I should have been working on.
+
+👇 If you&#x27;re in that first week right now, read this before you go back to the pills.</div></div></div><div class="feed-row" id="ad-03"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">On December 11, I drove to three stores trying to buy a night of sleep.
+It used to come in a gummy. I took one every night… <button class="fb-seemore" type="button">See more</button></span><span class="full">On December 11, I drove to three stores trying to buy a night of sleep.
+
+It used to come in a gummy. I took one every night, and then the new hemp restrictions took effect and they were gone. The shelf was empty in all three.
+
+So I stood there looking at what was left.
+
+There was melatonin, which quit on me after a couple of weeks. There was the drugstore stuff that leaves me foggy until lunch. And I knew there were still sleeping pills in my bathroom cabinet at home.
+
+I wanted something just as strong as what I&#x27;d lost, and that was my mistake.
+
+The strong part was only making me drowsy. My body kept getting used to it, which is how one gummy turned into two.
+
+What I really wanted was to lie down and have my body settle by itself, and stay that way until morning. I didn&#x27;t need something stronger for that.
+
+👇 If your shelf is empty too, read this before you go back to sleeping pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H03.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Your Sleep Gummy Is Gone. Read This Before You Replace It.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 03 (folder ads/ad-03)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-03">Copy headline</button></h4><div class="hltxt" id="h-ad-03">Your Sleep Gummy Is Gone. Read This Before You Replace It.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-03">Copy text</button></h4><div class="pt" id="t-ad-03">On December 11, I drove to three stores trying to buy a night of sleep.
+
+It used to come in a gummy. I took one every night, and then the new hemp restrictions took effect and they were gone. The shelf was empty in all three.
+
+So I stood there looking at what was left.
+
+There was melatonin, which quit on me after a couple of weeks. There was the drugstore stuff that leaves me foggy until lunch. And I knew there were still sleeping pills in my bathroom cabinet at home.
+
+I wanted something just as strong as what I&#x27;d lost, and that was my mistake.
+
+The strong part was only making me drowsy. My body kept getting used to it, which is how one gummy turned into two.
+
+What I really wanted was to lie down and have my body settle by itself, and stay that way until morning. I didn&#x27;t need something stronger for that.
+
+👇 If your shelf is empty too, read this before you go back to sleeping pills.</div></div></div><div class="feed-row" id="ad-04"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I&#x27;ve been faking sleep next to my wife since December 11.
+She worries, so I lie still and keep my eyes shut. That was the… <button class="fb-seemore" type="button">See more</button></span><span class="full">I&#x27;ve been faking sleep next to my wife since December 11.
+
+She worries, so I lie still and keep my eyes shut. That was the day the new hemp restrictions took effect, and the gummy I took every night came off the shelves.
+
+In the morning she asks how I slept, and I say fine.
+
+I didn&#x27;t tell her I&#x27;d taken the old sleeping pills out of the cabinet and set them next to the sink. I hadn&#x27;t taken one yet, because I remember what they did to my mornings.
+
+Then I read why these nights are so rough. The strong ingredient in most of those gummies holds back the part of the night when you dream. When you stop, it can come back all at once.
+
+A doctor wrote that &quot;the first week is usually the worst, and sleep generally improves in the second.&quot;
+
+I&#x27;d been lying there thinking I was broken. My body was just getting used to doing it without the gummy.
+
+So this morning I told her the truth, and I showed her what I&#x27;d been reading.
+
+👇 If you&#x27;re awake next to someone who thinks you&#x27;re asleep, read this before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H04.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Lost Your Sleep Gummy? Read This Before Tonight.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 04 (folder ads/ad-04)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-04">Copy headline</button></h4><div class="hltxt" id="h-ad-04">Lost Your Sleep Gummy? Read This Before Tonight.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-04">Copy text</button></h4><div class="pt" id="t-ad-04">I&#x27;ve been faking sleep next to my wife since December 11.
+
+She worries, so I lie still and keep my eyes shut. That was the day the new hemp restrictions took effect, and the gummy I took every night came off the shelves.
+
+In the morning she asks how I slept, and I say fine.
+
+I didn&#x27;t tell her I&#x27;d taken the old sleeping pills out of the cabinet and set them next to the sink. I hadn&#x27;t taken one yet, because I remember what they did to my mornings.
+
+Then I read why these nights are so rough. The strong ingredient in most of those gummies holds back the part of the night when you dream. When you stop, it can come back all at once.
+
+A doctor wrote that &quot;the first week is usually the worst, and sleep generally improves in the second.&quot;
+
+I&#x27;d been lying there thinking I was broken. My body was just getting used to doing it without the gummy.
+
+So this morning I told her the truth, and I showed her what I&#x27;d been reading.
+
+👇 If you&#x27;re awake next to someone who thinks you&#x27;re asleep, read this before you go back to the pills.</div></div></div><div class="feed-row" id="ad-05"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I sleep better in my car than in my bed right now, and my car is a sedan.
+I get twenty minutes at lunch, in the back seat… <button class="fb-seemore" type="button">See more</button></span><span class="full">I sleep better in my car than in my bed right now, and my car is a sedan.
+
+I get twenty minutes at lunch, in the back seat, with a pillow I snuck out of the house. Some days that&#x27;s the best sleep I get.
+
+My bed was fine until December 11. Then the new hemp restrictions took effect, and the gummy I took every night was gone from the store.
+
+I figured I&#x27;d have to go back to my old sleeping pills. I&#x27;d be foggy, but at least I&#x27;d be foggy in a bed.
+
+Then I read why the first stretch without that gummy is so rough. It holds back the part of the night when you dream, and when you stop, all of that can come back at once.
+
+It&#x27;s usually worst in the first week. I was making a decision about the next ten years based on five bad nights.
+
+👇 If you&#x27;re napping in parking lots too, read this before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H05.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Lost Your Sleep Gummy? Read This Before You Go Back to Pills</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 05 (folder ads/ad-05)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-05">Copy headline</button></h4><div class="hltxt" id="h-ad-05">Lost Your Sleep Gummy? Read This Before You Go Back to Pills</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-05">Copy text</button></h4><div class="pt" id="t-ad-05">I sleep better in my car than in my bed right now, and my car is a sedan.
+
+I get twenty minutes at lunch, in the back seat, with a pillow I snuck out of the house. Some days that&#x27;s the best sleep I get.
+
+My bed was fine until December 11. Then the new hemp restrictions took effect, and the gummy I took every night was gone from the store.
+
+I figured I&#x27;d have to go back to my old sleeping pills. I&#x27;d be foggy, but at least I&#x27;d be foggy in a bed.
+
+Then I read why the first stretch without that gummy is so rough. It holds back the part of the night when you dream, and when you stop, all of that can come back at once.
+
+It&#x27;s usually worst in the first week. I was making a decision about the next ten years based on five bad nights.
+
+👇 If you&#x27;re napping in parking lots too, read this before you go back to the pills.</div></div></div><div class="feed-row" id="ad-06"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My new sleep aid comes with a cork, and it wakes me up at 3 AM.
+I never used to drink on a weeknight. I took a gummy, I… <button class="fb-seemore" type="button">See more</button></span><span class="full">My new sleep aid comes with a cork, and it wakes me up at 3 AM.
+
+I never used to drink on a weeknight. I took a gummy, I slept, and that was the end of it.
+
+Then on December 11 the new hemp restrictions took effect, and I couldn&#x27;t buy them anymore. So I had a glass of wine to help me nod off.
+
+It did help me nod off. Then I&#x27;d be wide awake at 3 with a dry mouth and a racing heart, so the next night I&#x27;d pour a little more.
+
+That&#x27;s when I noticed I was doing the same thing all over again. I was looking for something strong enough to knock me out, and then needing more of it.
+
+I&#x27;d never asked why my body wouldn&#x27;t settle down in the first place.
+
+👇 If you&#x27;ve been pouring yourself to sleep since your gummy disappeared, read this next. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H06.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Before You Swap Your Sleep Gummy for a Glass of Wine</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 06 (folder ads/ad-06)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-06">Copy headline</button></h4><div class="hltxt" id="h-ad-06">Before You Swap Your Sleep Gummy for a Glass of Wine</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-06">Copy text</button></h4><div class="pt" id="t-ad-06">My new sleep aid comes with a cork, and it wakes me up at 3 AM.
+
+I never used to drink on a weeknight. I took a gummy, I slept, and that was the end of it.
+
+Then on December 11 the new hemp restrictions took effect, and I couldn&#x27;t buy them anymore. So I had a glass of wine to help me nod off.
+
+It did help me nod off. Then I&#x27;d be wide awake at 3 with a dry mouth and a racing heart, so the next night I&#x27;d pour a little more.
+
+That&#x27;s when I noticed I was doing the same thing all over again. I was looking for something strong enough to knock me out, and then needing more of it.
+
+I&#x27;d never asked why my body wouldn&#x27;t settle down in the first place.
+
+👇 If you&#x27;ve been pouring yourself to sleep since your gummy disappeared, read this next.</div></div></div><div class="feed-row" id="ad-07"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">The best sleep I&#x27;ve had since December 11 was in a staff meeting.
+My pen just slid right off the page. The person next to me… <button class="fb-seemore" type="button">See more</button></span><span class="full">The best sleep I&#x27;ve had since December 11 was in a staff meeting.
+
+My pen just slid right off the page. The person next to me had to nudge my foot.
+
+I can&#x27;t fall asleep in my own bed at 11 PM, but apparently I can do it sitting up under fluorescent lights.
+
+It started when the new hemp restrictions took effect and my nighttime gummy came off the shelves. I&#x27;d taken one every night, and without it I was wide awake until 3.
+
+What got me was that I obviously could still sleep. I&#x27;d just proved it in front of nine people.
+
+So maybe that gummy wasn&#x27;t the thing I was missing. Maybe my body had trouble settling down at night, and the gummy had been covering it up.
+
+That turned out to be a much better question than &quot;what else can I take?&quot;
+
+👇 If you&#x27;re exhausted all day and wide awake at bedtime, read this before you go back to sleeping pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H07.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Why You May Not Need That Sleep Gummy to Sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 07 (folder ads/ad-07)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-07">Copy headline</button></h4><div class="hltxt" id="h-ad-07">Why You May Not Need That Sleep Gummy to Sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-07">Copy text</button></h4><div class="pt" id="t-ad-07">The best sleep I&#x27;ve had since December 11 was in a staff meeting.
+
+My pen just slid right off the page. The person next to me had to nudge my foot.
+
+I can&#x27;t fall asleep in my own bed at 11 PM, but apparently I can do it sitting up under fluorescent lights.
+
+It started when the new hemp restrictions took effect and my nighttime gummy came off the shelves. I&#x27;d taken one every night, and without it I was wide awake until 3.
+
+What got me was that I obviously could still sleep. I&#x27;d just proved it in front of nine people.
+
+So maybe that gummy wasn&#x27;t the thing I was missing. Maybe my body had trouble settling down at night, and the gummy had been covering it up.
+
+That turned out to be a much better question than &quot;what else can I take?&quot;
+
+👇 If you&#x27;re exhausted all day and wide awake at bedtime, read this before you go back to sleeping pills.</div></div></div><div class="feed-row" id="ad-08"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I can&#x27;t sleep, so I visit my refrigerator. I&#x27;m not even hungry.
+It&#x27;s 3 AM and the light is on and the food isn&#x27;t going to… <button class="fb-seemore" type="button">See more</button></span><span class="full">I can&#x27;t sleep, so I visit my refrigerator. I&#x27;m not even hungry.
+
+It&#x27;s 3 AM and the light is on and the food isn&#x27;t going to ask me why I&#x27;m up.
+
+This is my routine since December 11, when the new hemp restrictions took effect. I used to take a gummy after dinner and I wouldn&#x27;t see this kitchen until morning.
+
+Now I stand here in my bare feet and think about the sleeping pills upstairs.
+
+I quit those for a reason. They got me through the night and then took the next morning away from me.
+
+But when you&#x27;re this tired, you forget the reason.
+
+What stopped me was one line from a doctor about people who stop taking those gummies: &quot;The first week is usually the worst, and sleep generally improves in the second.&quot;
+
+I didn&#x27;t know there was going to be a second week. I thought this was just my life now.
+
+👇 If you&#x27;re reading this in your kitchen at 3 AM, start here before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H08.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Up Again at 3 AM Since Your Gummy Disappeared?</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 08 (folder ads/ad-08)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-08">Copy headline</button></h4><div class="hltxt" id="h-ad-08">Up Again at 3 AM Since Your Gummy Disappeared?</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-08">Copy text</button></h4><div class="pt" id="t-ad-08">I can&#x27;t sleep, so I visit my refrigerator. I&#x27;m not even hungry.
+
+It&#x27;s 3 AM and the light is on and the food isn&#x27;t going to ask me why I&#x27;m up.
+
+This is my routine since December 11, when the new hemp restrictions took effect. I used to take a gummy after dinner and I wouldn&#x27;t see this kitchen until morning.
+
+Now I stand here in my bare feet and think about the sleeping pills upstairs.
+
+I quit those for a reason. They got me through the night and then took the next morning away from me.
+
+But when you&#x27;re this tired, you forget the reason.
+
+What stopped me was one line from a doctor about people who stop taking those gummies: &quot;The first week is usually the worst, and sleep generally improves in the second.&quot;
+
+I didn&#x27;t know there was going to be a second week. I thought this was just my life now.
+
+👇 If you&#x27;re reading this in your kitchen at 3 AM, start here before you go back to the pills.</div></div></div><div class="feed-row" id="ad-09"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My dog has slept eight hours a night in my spot since December 11. I haven&#x27;t.
+He waits until I give up and go sit on the… <button class="fb-seemore" type="button">See more</button></span><span class="full">My dog has slept eight hours a night in my spot since December 11. I haven&#x27;t.
+
+He waits until I give up and go sit on the couch, and then he moves in. By 2 AM he&#x27;s on my pillow.
+
+I used to sleep straight through. I took one gummy a night, and I had no idea how much I was counting on it until the new hemp restrictions took effect and my store ran out for good.
+
+I&#x27;ve tried melatonin again. I&#x27;ve tried going to bed later. The dog has tried nothing and he&#x27;s doing great.
+
+What he has is a body that settles down when the day is over. That&#x27;s all it is.
+
+I used to have that too. I&#x27;d just been borrowing it from a gummy for so long that I forgot it was something my own body is supposed to do.
+
+👇 If somebody else is getting all the sleep at your house, read this before you go back to sleeping pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H09.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">My Sleep Gummy Is Gone. Here&#x27;s What I Read Before Trying Pills Again.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 09 (folder ads/ad-09)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-09">Copy headline</button></h4><div class="hltxt" id="h-ad-09">My Sleep Gummy Is Gone. Here&#x27;s What I Read Before Trying Pills Again.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-09">Copy text</button></h4><div class="pt" id="t-ad-09">My dog has slept eight hours a night in my spot since December 11. I haven&#x27;t.
+
+He waits until I give up and go sit on the couch, and then he moves in. By 2 AM he&#x27;s on my pillow.
+
+I used to sleep straight through. I took one gummy a night, and I had no idea how much I was counting on it until the new hemp restrictions took effect and my store ran out for good.
+
+I&#x27;ve tried melatonin again. I&#x27;ve tried going to bed later. The dog has tried nothing and he&#x27;s doing great.
+
+What he has is a body that settles down when the day is over. That&#x27;s all it is.
+
+I used to have that too. I&#x27;d just been borrowing it from a gummy for so long that I forgot it was something my own body is supposed to do.
+
+👇 If somebody else is getting all the sleep at your house, read this before you go back to sleeping pills.</div></div></div><div class="feed-row" id="ad-10"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My sister and I haven&#x27;t slept since December 11, and we&#x27;ve never been closer.
+We text at 3 AM now. Neither of us has to ask… <button class="fb-seemore" type="button">See more</button></span><span class="full">My sister and I haven&#x27;t slept since December 11, and we&#x27;ve never been closer.
+
+We text at 3 AM now. Neither of us has to ask if the other one is up.
+
+We were both taking the same kind of gummy every night. Then the new hemp restrictions took effect, and we both ran out within a few days of each other.
+
+I told her I was done. I was going to call in the morning about getting my old sleeping pills back.
+
+She told me not to do anything until I&#x27;d read what she was about to send me.
+
+It explained why these first nights are so bad, and why that doesn&#x27;t mean we can&#x27;t sleep without the gummy. It also explained why I may not need something that strong again.
+
+I read the whole thing in the dark. Then I sent it to our mother.
+
+👇 Here&#x27;s what my sister sent me. Read it before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H10.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">My Sister Sent Me This at 3:52 AM</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 10 (folder ads/ad-10)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-10">Copy headline</button></h4><div class="hltxt" id="h-ad-10">My Sister Sent Me This at 3:52 AM</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-10">Copy text</button></h4><div class="pt" id="t-ad-10">My sister and I haven&#x27;t slept since December 11, and we&#x27;ve never been closer.
+
+We text at 3 AM now. Neither of us has to ask if the other one is up.
+
+We were both taking the same kind of gummy every night. Then the new hemp restrictions took effect, and we both ran out within a few days of each other.
+
+I told her I was done. I was going to call in the morning about getting my old sleeping pills back.
+
+She told me not to do anything until I&#x27;d read what she was about to send me.
+
+It explained why these first nights are so bad, and why that doesn&#x27;t mean we can&#x27;t sleep without the gummy. It also explained why I may not need something that strong again.
+
+I read the whole thing in the dark. Then I sent it to our mother.
+
+👇 Here&#x27;s what my sister sent me. Read it before you go back to the pills.</div></div></div><div class="feed-row" id="ad-11"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I waited in line for my old sleeping pills, got to the window, and drove away without them.
+I hadn&#x27;t slept more than a few… <button class="fb-seemore" type="button">See more</button></span><span class="full">I waited in line for my old sleeping pills, got to the window, and drove away without them.
+
+I hadn&#x27;t slept more than a few hours since December 11. That&#x27;s when the new hemp restrictions took effect and my nighttime gummy disappeared.
+
+So I was finally going to refill the prescription I&#x27;d worked so hard to get off.
+
+There were three cars ahead of me, so I had time to think. I thought about how groggy I used to be. I thought about how one pill stopped being enough.
+
+And I thought about something I&#x27;d read that day, that the first week without those gummies is usually the worst, and that sleep generally gets better in the second.
+
+I was on night six.
+
+I told the woman at the window I&#x27;d changed my mind. Then I went home and finished reading.
+
+👇 If you&#x27;re about to get in that line, read this first. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H11.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">I Almost Went Back to Sleeping Pills</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 11 (folder ads/ad-11)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-11">Copy headline</button></h4><div class="hltxt" id="h-ad-11">I Almost Went Back to Sleeping Pills</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-11">Copy text</button></h4><div class="pt" id="t-ad-11">I waited in line for my old sleeping pills, got to the window, and drove away without them.
+
+I hadn&#x27;t slept more than a few hours since December 11. That&#x27;s when the new hemp restrictions took effect and my nighttime gummy disappeared.
+
+So I was finally going to refill the prescription I&#x27;d worked so hard to get off.
+
+There were three cars ahead of me, so I had time to think. I thought about how groggy I used to be. I thought about how one pill stopped being enough.
+
+And I thought about something I&#x27;d read that day, that the first week without those gummies is usually the worst, and that sleep generally gets better in the second.
+
+I was on night six.
+
+I told the woman at the window I&#x27;d changed my mind. Then I went home and finished reading.
+
+👇 If you&#x27;re about to get in that line, read this first.</div></div></div><div class="feed-row" id="ad-12"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">Since December 11, I&#x27;ve been counting gummies to fall asleep.
+I count the ones I used to have.
+I took one every night. Then… <button class="fb-seemore" type="button">See more</button></span><span class="full">Since December 11, I&#x27;ve been counting gummies to fall asleep.
+
+I count the ones I used to have.
+
+I took one every night. Then the new hemp restrictions took effect, and the shelf where they used to be is just a shelf.
+
+So now I lie there and do the math. If I fall asleep right now, I get four hours. If I fall asleep right now, I get three and a half.
+
+If you&#x27;ve done that math, you already know it doesn&#x27;t help.
+
+Here&#x27;s what did help me calm down about it. A doctor wrote that when people stop those gummies, &quot;the first week is usually the worst, and sleep generally improves in the second.&quot;
+
+It isn&#x27;t permanent. And the thing that was wrong before you ever found that gummy is something you can work on.
+
+👇 Read this before you go back to sleeping pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H12.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Lost Your Sleep Gummy? You&#x27;re Not the Only One Counting.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 12 (folder ads/ad-12)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-12">Copy headline</button></h4><div class="hltxt" id="h-ad-12">Lost Your Sleep Gummy? You&#x27;re Not the Only One Counting.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-12">Copy text</button></h4><div class="pt" id="t-ad-12">Since December 11, I&#x27;ve been counting gummies to fall asleep.
+
+I count the ones I used to have.
+
+I took one every night. Then the new hemp restrictions took effect, and the shelf where they used to be is just a shelf.
+
+So now I lie there and do the math. If I fall asleep right now, I get four hours. If I fall asleep right now, I get three and a half.
+
+If you&#x27;ve done that math, you already know it doesn&#x27;t help.
+
+Here&#x27;s what did help me calm down about it. A doctor wrote that when people stop those gummies, &quot;the first week is usually the worst, and sleep generally improves in the second.&quot;
+
+It isn&#x27;t permanent. And the thing that was wrong before you ever found that gummy is something you can work on.
+
+👇 Read this before you go back to sleeping pills.</div></div></div><div class="feed-row" id="ad-13"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I have a whole cabinet of things for sleep, and the only one that worked isn&#x27;t in it.
+There&#x27;s melatonin in three strengths… <button class="fb-seemore" type="button">See more</button></span><span class="full">I have a whole cabinet of things for sleep, and the only one that worked isn&#x27;t in it.
+
+There&#x27;s melatonin in three strengths. There&#x27;s tea, a lavender spray, a mask and two kinds of earplugs. In the back there&#x27;s an orange bottle I promised myself I was done with.
+
+What worked was a gummy. I took one every night until December 11, when the new hemp restrictions took effect and I couldn&#x27;t buy it anymore.
+
+So I was standing there at 2 AM reading labels, trying to decide which thing that already failed me I should try again.
+
+Then I found out why the gummy worked when none of this did. It was acting on a system in the body that most of this cabinet never touches.
+
+And there&#x27;s a gentler way to support that same system.
+
+I&#x27;d been looking for something just as strong. I should have been looking in the same place for something that wasn&#x27;t.
+
+👇 Before you reach for the bottle in the back, read this. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H13.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">You&#x27;ve Tried Everything Else for Sleep. Read This Next.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 13 (folder ads/ad-13)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-13">Copy headline</button></h4><div class="hltxt" id="h-ad-13">You&#x27;ve Tried Everything Else for Sleep. Read This Next.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-13">Copy text</button></h4><div class="pt" id="t-ad-13">I have a whole cabinet of things for sleep, and the only one that worked isn&#x27;t in it.
+
+There&#x27;s melatonin in three strengths. There&#x27;s tea, a lavender spray, a mask and two kinds of earplugs. In the back there&#x27;s an orange bottle I promised myself I was done with.
+
+What worked was a gummy. I took one every night until December 11, when the new hemp restrictions took effect and I couldn&#x27;t buy it anymore.
+
+So I was standing there at 2 AM reading labels, trying to decide which thing that already failed me I should try again.
+
+Then I found out why the gummy worked when none of this did. It was acting on a system in the body that most of this cabinet never touches.
+
+And there&#x27;s a gentler way to support that same system.
+
+I&#x27;d been looking for something just as strong. I should have been looking in the same place for something that wasn&#x27;t.
+
+👇 Before you reach for the bottle in the back, read this.</div></div></div><div class="feed-row" id="ad-14"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My neighbor is 72, she lost the same sleep gummy I did, and she isn&#x27;t worried about it at all.
+I was a wreck. I&#x27;d taken one… <button class="fb-seemore" type="button">See more</button></span><span class="full">My neighbor is 72, she lost the same sleep gummy I did, and she isn&#x27;t worried about it at all.
+
+I was a wreck. I&#x27;d taken one every night, and on December 11 the new hemp restrictions took effect and that was that.
+
+I told her on our walk that I was going back on sleeping pills. I&#x27;d had five horrible nights and I was done.
+
+She asked me how long I&#x27;d been off the gummies. Then she told me I was quitting right at the hard part.
+
+She&#x27;d read about it. When you stop, your dreams come back all at once and your sleep goes haywire, and it&#x27;s usually the first week that&#x27;s the worst.
+
+&quot;You&#x27;re not broken,&quot; she said. &quot;You&#x27;re on day five.&quot;
+
+She also told me I probably didn&#x27;t need something that strong to begin with, and that&#x27;s the part I went home and looked up.
+
+👇 If nobody has told you this yet, read it before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H14.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">What My 72-Year-Old Neighbor Told Me About Losing My Sleep Gummy</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 14 (folder ads/ad-14)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-14">Copy headline</button></h4><div class="hltxt" id="h-ad-14">What My 72-Year-Old Neighbor Told Me About Losing My Sleep Gummy</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-14">Copy text</button></h4><div class="pt" id="t-ad-14">My neighbor is 72, she lost the same sleep gummy I did, and she isn&#x27;t worried about it at all.
+
+I was a wreck. I&#x27;d taken one every night, and on December 11 the new hemp restrictions took effect and that was that.
+
+I told her on our walk that I was going back on sleeping pills. I&#x27;d had five horrible nights and I was done.
+
+She asked me how long I&#x27;d been off the gummies. Then she told me I was quitting right at the hard part.
+
+She&#x27;d read about it. When you stop, your dreams come back all at once and your sleep goes haywire, and it&#x27;s usually the first week that&#x27;s the worst.
+
+&quot;You&#x27;re not broken,&quot; she said. &quot;You&#x27;re on day five.&quot;
+
+She also told me I probably didn&#x27;t need something that strong to begin with, and that&#x27;s the part I went home and looked up.
+
+👇 If nobody has told you this yet, read it before you go back to the pills.</div></div></div><div class="feed-row" id="ad-15"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">It&#x27;s still December 11 on my nightstand, because that&#x27;s the last night I slept.
+I used to tear off a page every morning when… <button class="fb-seemore" type="button">See more</button></span><span class="full">It&#x27;s still December 11 on my nightstand, because that&#x27;s the last night I slept.
+
+I used to tear off a page every morning when I woke up. You have to wake up for that to work, and to wake up you have to have been asleep.
+
+That was the day the new hemp restrictions took effect. I took my last gummy that night. The next day there weren&#x27;t any to buy.
+
+Every night since then I&#x27;ve told myself I&#x27;ll go back to the sleeping pills tomorrow.
+
+But I read something that made me wait. The bad nights after you stop those gummies are your body adjusting, and they usually don&#x27;t last.
+
+They felt like proof that I couldn&#x27;t sleep on my own. They weren&#x27;t.
+
+👇 If your last good night was around December 11 too, read this before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H15.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">The Last Night I Slept Was December 11</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 15 (folder ads/ad-15)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-15">Copy headline</button></h4><div class="hltxt" id="h-ad-15">The Last Night I Slept Was December 11</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-15">Copy text</button></h4><div class="pt" id="t-ad-15">It&#x27;s still December 11 on my nightstand, because that&#x27;s the last night I slept.
+
+I used to tear off a page every morning when I woke up. You have to wake up for that to work, and to wake up you have to have been asleep.
+
+That was the day the new hemp restrictions took effect. I took my last gummy that night. The next day there weren&#x27;t any to buy.
+
+Every night since then I&#x27;ve told myself I&#x27;ll go back to the sleeping pills tomorrow.
+
+But I read something that made me wait. The bad nights after you stop those gummies are your body adjusting, and they usually don&#x27;t last.
+
+They felt like proof that I couldn&#x27;t sleep on my own. They weren&#x27;t.
+
+👇 If your last good night was around December 11 too, read this before you go back to the pills.</div></div></div><div class="feed-row" id="ad-16"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">My husband and I have slept in separate rooms since December 11, and nobody&#x27;s mad.
+I toss and turn so much that he can&#x27;t… <button class="fb-seemore" type="button">See more</button></span><span class="full">My husband and I have slept in separate rooms since December 11, and nobody&#x27;s mad.
+
+I toss and turn so much that he can&#x27;t sleep either. So around midnight I take my pillow and go to the couch.
+
+We didn&#x27;t have this problem when I had my gummy. I took one every night and I didn&#x27;t move until morning. Then the new hemp restrictions took effect, and I couldn&#x27;t get them anymore.
+
+He asked me, very nicely, if I&#x27;d think about going back on my sleeping pills.
+
+I did think about it. I also remember that on those pills I was in the bed, but I wasn&#x27;t really there the next day.
+
+So before I called my doctor, I read up on why I was sleeping this badly. It turns out the first week without that gummy is usually the worst one, and there&#x27;s more I can do than wait it out.
+
+I&#x27;d like to be back in my own bed, without the pills.
+
+👇 If you&#x27;ve been moved to the couch too, read this first. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H16.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Losing My Sleep Gummy Put Me on the Couch</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 16 (folder ads/ad-16)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-16">Copy headline</button></h4><div class="hltxt" id="h-ad-16">Losing My Sleep Gummy Put Me on the Couch</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-16">Copy text</button></h4><div class="pt" id="t-ad-16">My husband and I have slept in separate rooms since December 11, and nobody&#x27;s mad.
+
+I toss and turn so much that he can&#x27;t sleep either. So around midnight I take my pillow and go to the couch.
+
+We didn&#x27;t have this problem when I had my gummy. I took one every night and I didn&#x27;t move until morning. Then the new hemp restrictions took effect, and I couldn&#x27;t get them anymore.
+
+He asked me, very nicely, if I&#x27;d think about going back on my sleeping pills.
+
+I did think about it. I also remember that on those pills I was in the bed, but I wasn&#x27;t really there the next day.
+
+So before I called my doctor, I read up on why I was sleeping this badly. It turns out the first week without that gummy is usually the worst one, and there&#x27;s more I can do than wait it out.
+
+I&#x27;d like to be back in my own bed, without the pills.
+
+👇 If you&#x27;ve been moved to the couch too, read this first.</div></div></div><div class="feed-row" id="ad-17"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I walk around my house every night at 3 AM, and I wish I were sleepwalking.
+I&#x27;m wide awake. I check the front door. I check… <button class="fb-seemore" type="button">See more</button></span><span class="full">I walk around my house every night at 3 AM, and I wish I were sleepwalking.
+
+I&#x27;m wide awake. I check the front door. I check it again. I go look at the thermostat like it has something to tell me.
+
+This started December 11. The new hemp restrictions took effect that day, and the gummy that used to put me to sleep came off the shelf.
+
+Walking past the bathroom is the hard part, because that&#x27;s where the old sleeping pills are.
+
+I keep walking, because I&#x27;ve finally figured out what&#x27;s going on. That gummy made me drowsy, but it never fixed whatever keeps my body running at 3 in the morning. When the gummy went away, there it was again.
+
+A pill would just cover it up again.
+
+👇 If you know every creaky spot on your floor, read this before you open that cabinet. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H17.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Awake and Walking the House Again?</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 17 (folder ads/ad-17)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-17">Copy headline</button></h4><div class="hltxt" id="h-ad-17">Awake and Walking the House Again?</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-17">Copy text</button></h4><div class="pt" id="t-ad-17">I walk around my house every night at 3 AM, and I wish I were sleepwalking.
+
+I&#x27;m wide awake. I check the front door. I check it again. I go look at the thermostat like it has something to tell me.
+
+This started December 11. The new hemp restrictions took effect that day, and the gummy that used to put me to sleep came off the shelf.
+
+Walking past the bathroom is the hard part, because that&#x27;s where the old sleeping pills are.
+
+I keep walking, because I&#x27;ve finally figured out what&#x27;s going on. That gummy made me drowsy, but it never fixed whatever keeps my body running at 3 in the morning. When the gummy went away, there it was again.
+
+A pill would just cover it up again.
+
+👇 If you know every creaky spot on your floor, read this before you open that cabinet.</div></div></div><div class="feed-row" id="ad-18"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I drink five coffees a day because of a sleep gummy I can&#x27;t buy anymore.
+I took it every night to sleep. On December 11 the… <button class="fb-seemore" type="button">See more</button></span><span class="full">I drink five coffees a day because of a sleep gummy I can&#x27;t buy anymore.
+
+I took it every night to sleep. On December 11 the new hemp restrictions took effect, and I&#x27;ve been running on caffeine since.
+
+Here&#x27;s how it goes. I sleep three hours, so I need coffee to get to work. By 2 PM I&#x27;m fading, so I have two more. Then I&#x27;m wide awake at midnight and wondering why.
+
+I&#x27;d started looking at my old sleeping pills as the way out. One thing to put me down at night, another to get me up in the morning.
+
+I lived like that for years before I found the gummy, and I don&#x27;t want to do it again.
+
+What I want is for my body to settle down at night without being knocked out. I hadn&#x27;t realized those were two different things until I read this.
+
+👇 If you&#x27;re on your fifth cup too, read this before you go back to the pills. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H18.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Five Coffees a Day Because I Can&#x27;t Sleep</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 18 (folder ads/ad-18)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-18">Copy headline</button></h4><div class="hltxt" id="h-ad-18">Five Coffees a Day Because I Can&#x27;t Sleep</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-18">Copy text</button></h4><div class="pt" id="t-ad-18">I drink five coffees a day because of a sleep gummy I can&#x27;t buy anymore.
+
+I took it every night to sleep. On December 11 the new hemp restrictions took effect, and I&#x27;ve been running on caffeine since.
+
+Here&#x27;s how it goes. I sleep three hours, so I need coffee to get to work. By 2 PM I&#x27;m fading, so I have two more. Then I&#x27;m wide awake at midnight and wondering why.
+
+I&#x27;d started looking at my old sleeping pills as the way out. One thing to put me down at night, another to get me up in the morning.
+
+I lived like that for years before I found the gummy, and I don&#x27;t want to do it again.
+
+What I want is for my body to settle down at night without being knocked out. I hadn&#x27;t realized those were two different things until I read this.
+
+👇 If you&#x27;re on your fifth cup too, read this before you go back to the pills.</div></div></div><div class="feed-row" id="ad-19"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I&#x27;m hiding sleep from my husband in my sock drawer.
+There are three gummies left. We used to share a jar, and he thinks we… <button class="fb-seemore" type="button">See more</button></span><span class="full">I&#x27;m hiding sleep from my husband in my sock drawer.
+
+There are three gummies left. We used to share a jar, and he thinks we ran out.
+
+I&#x27;m not proud of it. But on December 11 the new hemp restrictions took effect, and there&#x27;s no more where those came from.
+
+I had a plan. I&#x27;d save them for the really bad nights, and when they were gone I&#x27;d go back to my old sleeping pills.
+
+Then I read that this is actually the best time to think about what comes next, while you still have a few left. A doctor&#x27;s advice was to ease off over a week or two instead of stopping all at once.
+
+I also read why I may not need something that strong again. That&#x27;s when I stopped guarding my socks.
+
+I did tell him, by the way. He had two in his toolbox.
+
+👇 If you&#x27;re counting what&#x27;s left in the jar, read this before it&#x27;s empty. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H19.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">Down to Your Last Few Sleep Gummies? Read This Now.</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 19 (folder ads/ad-19)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-19">Copy headline</button></h4><div class="hltxt" id="h-ad-19">Down to Your Last Few Sleep Gummies? Read This Now.</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-19">Copy text</button></h4><div class="pt" id="t-ad-19">I&#x27;m hiding sleep from my husband in my sock drawer.
+
+There are three gummies left. We used to share a jar, and he thinks we ran out.
+
+I&#x27;m not proud of it. But on December 11 the new hemp restrictions took effect, and there&#x27;s no more where those came from.
+
+I had a plan. I&#x27;d save them for the really bad nights, and when they were gone I&#x27;d go back to my old sleeping pills.
+
+Then I read that this is actually the best time to think about what comes next, while you still have a few left. A doctor&#x27;s advice was to ease off over a week or two instead of stopping all at once.
+
+I also read why I may not need something that strong again. That&#x27;s when I stopped guarding my socks.
+
+I did tell him, by the way. He had two in his toolbox.
+
+👇 If you&#x27;re counting what&#x27;s left in the jar, read this before it&#x27;s empty.</div></div></div><div class="feed-row" id="ad-20"><div class="fb-post"><div class="fb-header"><img class="fb-avatar" src="images/gvn-avatar.png" alt=""><div class="fb-meta"><div class="fb-page-name">Green Valley Nutrition</div><div class="sponsored">Sponsored · 🌐</div></div><div class="fb-more">···</div></div><div class="fb-body"><span class="prev">I&#x27;ve watched every sunrise since December 11, and I&#x27;d give anything to sleep through one.
+People tell me it&#x27;s beautiful. I&#x27;m… <button class="fb-seemore" type="button">See more</button></span><span class="full">I&#x27;ve watched every sunrise since December 11, and I&#x27;d give anything to sleep through one.
+
+People tell me it&#x27;s beautiful. I&#x27;m sure it is, if you just woke up.
+
+I&#x27;m at the kitchen window because I&#x27;ve been up since 2. I used to take a gummy at night and sleep until my alarm. Then the new hemp restrictions took effect and I couldn&#x27;t get it anymore.
+
+Every morning I stand here and decide that tonight I&#x27;m going back on the sleeping pills.
+
+And every night I remember why I got off them, and I don&#x27;t.
+
+I finally went looking for a third option, something between the pills and lying there. I found out that the gummy had been working on a system my body already has, and that it doesn&#x27;t take something that strong to support it.
+
+I wish I&#x27;d read that on the first morning.
+
+👇 If you&#x27;re watching the sun come up again, read this before tonight. <button class="fb-seemore" type="button">See less</button></span></div><img class="fb-image" src="ads/H20.jpg" alt="" loading="lazy"><div class="fb-link-card"><div class="fb-link-info"><div class="fb-link-domain">LEARN.GREENVALLEYNUTRITION.COM</div><div class="fb-link-headline">I&#x27;ve Seen Every Sunrise Since I Lost My Sleep Gummy</div></div><span class="fb-cta">Learn more</span></div><div class="fb-actions"><div class="fb-action">👍 Like</div><div class="fb-action">💬 Comment</div><div class="fb-action">↪ Share</div></div></div><div class="copyblk"><div style="font-weight:700;margin-bottom:8px">Ad 20 (folder ads/ad-20)</div><h4>Headline <button class="cbtn" type="button" data-src="h-ad-20">Copy headline</button></h4><div class="hltxt" id="h-ad-20">I&#x27;ve Seen Every Sunrise Since I Lost My Sleep Gummy</div><h4>Primary text <button class="cbtn" type="button" data-src="t-ad-20">Copy text</button></h4><div class="pt" id="t-ad-20">I&#x27;ve watched every sunrise since December 11, and I&#x27;d give anything to sleep through one.
+
+People tell me it&#x27;s beautiful. I&#x27;m sure it is, if you just woke up.
+
+I&#x27;m at the kitchen window because I&#x27;ve been up since 2. I used to take a gummy at night and sleep until my alarm. Then the new hemp restrictions took effect and I couldn&#x27;t get it anymore.
+
+Every morning I stand here and decide that tonight I&#x27;m going back on the sleeping pills.
+
+And every night I remember why I got off them, and I don&#x27;t.
+
+I finally went looking for a third option, something between the pills and lying there. I found out that the gummy had been working on a system my body already has, and that it doesn&#x27;t take something that strong to support it.
+
+I wish I&#x27;d read that on the first morning.
+
+👇 If you&#x27;re watching the sun come up again, read this before tonight.</div></div></div></div>
+
+<div class="section-header">Your path from here to live ads</div>
+<div class="box white"><ol class="steps">
+<li><b>Download the package.</b> <a class="btn sm" href="hemp-sleep-funnel-ghl.zip" download>DOWNLOAD THE ZIP</a><br><span class="done">Done when: you've unzipped it and opened START-HERE.html.</span></li>
+<li><b>Build the 2 pages in GoHighLevel.</b> Paste each page, upload the images, swap the image links (Part 1 of START-HERE).<br><span class="done">Done when: both pages are live and you've written down your page-1 URL.</span></li>
+<li><b>Check the buy button.</b> It's already pointed at your cart: 2 jars of Sleepy Night CBN Gummies with BOGOFAM applied, the same as your adult sleep funnel.<br><span class="done">Done when: tapping it on your phone shows 2 jars at the BOGO price.</span></li>
+<li><b>Build the 20 ads.</b> One ad set, 20 single-image ads, each with its own text and headline (Part 2 of START-HERE).<br><span class="done">Done when: all 20 are built and approved in Ads Manager.</span></li>
+</ol></div>
+<p class="small">Built by The Prompted</p>
+</div><script>
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('.fb-seemore');
+  if(b){b.closest('.fb-body').classList.toggle('open');return;}
+  var c=ev.target.closest('.cbtn');
+  if(c){var t=document.getElementById(c.dataset.src).innerText;
+    var done=function(){var o=c.textContent;c.textContent='Copied';setTimeout(function(){c.textContent=o},1400)};
+    var old=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();done()};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,old)}else{old()}}
+});
+</script></body></html>
